@@ -89,8 +89,10 @@ a blob.
     nested key via `wp option patch`), `value`, `value_format` (string/json; json must parse,
     enforced by `clean()`); unique `(site, name, key_path)`.
   - **WordPressPlugin** (FK, CASCADE): `slug`, `version` (blank=latest), `state`
-    (absent/present_inactive/active — `absent` uninstalls), `source` (wporg/url/zip/forgejo),
+    (absent/present_inactive/active — `absent` uninstalls), `source` (wporg/url/zip/forgejo/premium),
     `source_url`, `repository` + `commit` (forgejo only, enforced by `clean()`); unique `(site, slug)`.
+    `premium` = vendor-licensed or otherwise not on WordPress.org: the pipeline adopts it and never
+    fetches it, so `clean()` refuses `source_url` (and the Forgejo fields) for it.
   - **WordPressMuPlugin** (FK, CASCADE): `name` (bare `*.php` file in `wp-content/mu-plugins/`),
     `repository` (Forgejo `<Org>/<repo>`), `commit` (full 40-hex id), `source_path` (path of the
     file inside that repo; no leading `/`, no `..`), `sha256` (lowercase hex of the file bytes),

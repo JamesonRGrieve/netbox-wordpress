@@ -277,6 +277,8 @@ class WordPressPlugin(NetBoxModel):
             }
         else:
             errors = {f: "Only used by a Forgejo source." for f in ("repository", "commit") if getattr(self, f)}
+        if self.source == PluginSourceChoices.PREMIUM and self.source_url:
+            errors["source_url"] = "Leave blank for a premium source (the pipeline never fetches it)."
         if errors:
             raise ValidationError(errors)
 
@@ -363,6 +365,11 @@ class WordPressTheme(NetBoxModel):
 
     def get_state_color(self):
         return PluginStateChoices.colors.get(self.state)
+
+    def clean(self):
+        super().clean()
+        if self.source == PluginSourceChoices.PREMIUM and self.source_url:
+            raise ValidationError({"source_url": "Leave blank for a premium source (the pipeline never fetches it)."})
 
 
 class WordPressContentDirectory(NetBoxModel):

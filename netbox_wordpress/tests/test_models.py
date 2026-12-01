@@ -211,6 +211,44 @@ class WordPressPluginThemeModelTest(TestCase):
             p.full_clean()
         self.assertEqual(set(cm.exception.message_dict), {"repository", "commit"})
 
+    def test_plugin_premium_source_valid(self):
+        p = WordPressPlugin(site=self.site, slug="gravityforms", version="2.10.5", source=PluginSourceChoices.PREMIUM)
+        p.full_clean()
+        p.save()
+        self.assertEqual(p.get_source_color(), "orange")
+        self.assertEqual(WordPressPlugin.objects.get(pk=p.pk).source, "premium")
+
+    def test_plugin_premium_rejects_source_url(self):
+        p = WordPressPlugin(site=self.site, slug="gravityforms", source=PluginSourceChoices.PREMIUM,
+                            source_url="https://example.com/gf.zip")
+        with self.assertRaises(ValidationError) as cm:
+            p.full_clean()
+        self.assertEqual(set(cm.exception.message_dict), {"source_url"})
+
+    def test_plugin_premium_rejects_forgejo_fields(self):
+        p = WordPressPlugin(site=self.site, slug="gravityforms", source=PluginSourceChoices.PREMIUM,
+                            repository="ObsessedMediaGroup/x", commit="1b6587a9f29c99e1c1d7850f4f20b9e3399407bf")
+        with self.assertRaises(ValidationError) as cm:
+            p.full_clean()
+        self.assertEqual(set(cm.exception.message_dict), {"repository", "commit"})
+
+    def test_theme_premium_source_valid(self):
+        t = WordPressTheme(site=self.site, slug="ohio", source=PluginSourceChoices.PREMIUM)
+        t.full_clean()
+        t.save()
+        self.assertEqual(t.get_source_color(), "orange")
+
+    def test_theme_premium_rejects_source_url(self):
+        t = WordPressTheme(site=self.site, slug="ohio", source=PluginSourceChoices.PREMIUM,
+                           source_url="https://example.com/ohio.zip")
+        with self.assertRaises(ValidationError) as cm:
+            t.full_clean()
+        self.assertEqual(set(cm.exception.message_dict), {"source_url"})
+
+    def test_theme_wporg_accepts_blank_url(self):
+        t = WordPressTheme(site=self.site, slug="astra", source=PluginSourceChoices.WPORG)
+        t.full_clean()
+
     def test_theme_defaults_and_url(self):
         t = WordPressTheme.objects.create(site=self.site, slug="twentytwentyfour", source=PluginSourceChoices.ZIP, source_url="https://example.com/t.zip")
         self.assertEqual(t.state, PluginStateChoices.PRESENT_INACTIVE)

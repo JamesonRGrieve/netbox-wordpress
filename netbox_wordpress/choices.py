@@ -10,11 +10,14 @@ class PluginSourceChoices(ChoiceSet):
     URL = "url"
     ZIP = "zip"
     FORGEJO = "forgejo"
+    # Vendor-licensed or otherwise not on WordPress.org (closed, bundled): adopt only, never fetched.
+    PREMIUM = "premium"
     CHOICES = [
         (WPORG, "WordPress.org", "blue"),
         (URL, "URL", "cyan"),
         (ZIP, "ZIP upload", "gray"),
         (FORGEJO, "Forgejo (pinned commit)", "purple"),
+        (PREMIUM, "Premium / not on WordPress.org (adopt only)", "orange"),
     ]
 
 
