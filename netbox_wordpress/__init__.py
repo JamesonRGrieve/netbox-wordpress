@@ -18,6 +18,7 @@ lists ``netbox_services`` and ``netbox_database`` and the plugin fails fast at s
 The ``tofu-wordpress`` provider reads this plugin's REST API as its source of truth — including the
 content-relocation contract realized by :class:`WordPressContentDirectory`.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.1"
@@ -26,7 +27,9 @@ __version__ = "0.0.1"
 class NetBoxWordPressConfig(PluginConfig):
     name = "netbox_wordpress"
     verbose_name = "NetBox WordPress"
-    description = "Native SoT for WordPress app config — wp-config constants, plugin/theme state, content dir, per-site tuning"
+    description = (
+        "Native SoT for WordPress app config — wp-config constants, plugin/theme state, content dir, per-site tuning"
+    )
     version = __version__
     author = "Jameson"
     base_url = "wordpress"

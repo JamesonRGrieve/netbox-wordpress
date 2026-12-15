@@ -8,12 +8,21 @@ from utilities.forms.rendering import FieldSet
 from virtualization.models import VirtualMachine
 
 from .choices import (
-    FPMProfileChoices, PluginSourceChoices, PluginStateChoices, RelocationStateChoices,
-    WPConstantTypeChoices, WPOptionFormatChoices,
+    FPMProfileChoices,
+    PluginSourceChoices,
+    PluginStateChoices,
+    RelocationStateChoices,
+    WPConstantTypeChoices,
+    WPOptionFormatChoices,
 )
 from .models import (
-    WordPressConstant, WordPressContentDirectory, WordPressMuPlugin, WordPressOption, WordPressPlugin,
-    WordPressSite, WordPressTheme,
+    WordPressConstant,
+    WordPressContentDirectory,
+    WordPressMuPlugin,
+    WordPressOption,
+    WordPressPlugin,
+    WordPressSite,
+    WordPressTheme,
 )
 
 
@@ -23,7 +32,16 @@ class WordPressSiteForm(NetBoxModelForm):
     object_cache_instance = DynamicModelChoiceField(queryset=ServiceInstance.objects.all(), required=False)
 
     fieldsets = (
-        FieldSet("name", "site_url", "wp_version", "table_prefix", "is_multisite", "install_path", "site_icon_url", name="Site"),
+        FieldSet(
+            "name",
+            "site_url",
+            "wp_version",
+            "table_prefix",
+            "is_multisite",
+            "install_path",
+            "site_icon_url",
+            name="Site",
+        ),
         FieldSet("device", "virtual_machine", "service_instance", "object_cache_instance", name="Host"),
         FieldSet("database", "db_user", name="Database"),
         FieldSet("fpm_profile", "wp_memory_limit", "prod_hardening", "safe_opt", name="Tuning"),
@@ -33,10 +51,28 @@ class WordPressSiteForm(NetBoxModelForm):
     class Meta:
         model = WordPressSite
         fields = [
-            "name", "device", "virtual_machine", "service_instance", "object_cache_instance",
-            "site_url", "wp_version", "table_prefix", "is_multisite", "install_path", "database",
-            "db_user", "fpm_profile", "wp_memory_limit", "prod_hardening", "safe_opt", "login_slug",
-            "trusted_proxies", "enable_hsts", "salt_ref", "site_icon_url", "tags",
+            "name",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "object_cache_instance",
+            "site_url",
+            "wp_version",
+            "table_prefix",
+            "is_multisite",
+            "install_path",
+            "database",
+            "db_user",
+            "fpm_profile",
+            "wp_memory_limit",
+            "prod_hardening",
+            "safe_opt",
+            "login_slug",
+            "trusted_proxies",
+            "enable_hsts",
+            "salt_ref",
+            "site_icon_url",
+            "tags",
         ]
 
 
@@ -76,7 +112,11 @@ class WordPressPluginForm(NetBoxModelForm):
 class WordPressMuPluginForm(NetBoxModelForm):
     site = DynamicModelChoiceField(queryset=WordPressSite.objects.all())
 
-    fieldsets = (FieldSet("site", "name", "repository", "commit", "source_path", "sha256", "description", name="Must-Use Plugin"),)
+    fieldsets = (
+        FieldSet(
+            "site", "name", "repository", "commit", "source_path", "sha256", "description", name="Must-Use Plugin"
+        ),
+    )
 
     class Meta:
         model = WordPressMuPlugin
@@ -104,15 +144,22 @@ class WordPressContentDirectoryForm(NetBoxModelForm):
     class Meta:
         model = WordPressContentDirectory
         fields = [
-            "site", "content_dir", "uploads_dir", "target_content_dir", "content_url",
-            "relocation_state", "tags",
+            "site",
+            "content_dir",
+            "uploads_dir",
+            "target_content_dir",
+            "content_url",
+            "relocation_state",
+            "tags",
         ]
 
 
 class WordPressSiteFilterForm(NetBoxModelFilterSetForm):
     model = WordPressSite
     device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(queryset=VirtualMachine.objects.all(), required=False, label="Virtual Machine")
+    virtual_machine_id = DynamicModelMultipleChoiceField(
+        queryset=VirtualMachine.objects.all(), required=False, label="Virtual Machine"
+    )
     fpm_profile = forms.MultipleChoiceField(choices=FPMProfileChoices, required=False)
     is_multisite = forms.NullBooleanField(required=False)
     prod_hardening = forms.NullBooleanField(required=False)

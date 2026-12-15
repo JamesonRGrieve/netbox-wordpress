@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Choice sets for the WordPress app-config models. Values match the on-target tokens (plugin/theme
 source, wp-config define value type, content-relocation lifecycle, PHP-FPM traffic tier) verbatim."""
+
 from utilities.choices import ChoiceSet
 
 
 class PluginSourceChoices(ChoiceSet):
     """Where a plugin/theme artifact is fetched from."""
+
     WPORG = "wporg"
     URL = "url"
     ZIP = "zip"
@@ -25,6 +27,7 @@ class PluginStateChoices(ChoiceSet):
     """Declared install-state for a plugin or theme. ``absent`` means the component must NOT be
     installed (drives cruft removal — e.g. retiring W3TC/LiteSpeed); the two present states mirror
     the old ``is_active`` bool. Replacing the bool lets the SoT express removal, not just off."""
+
     ABSENT = "absent"
     PRESENT_INACTIVE = "present_inactive"
     ACTIVE = "active"
@@ -37,6 +40,7 @@ class PluginStateChoices(ChoiceSet):
 
 class WPConstantTypeChoices(ChoiceSet):
     """How a ``wp-config.php`` ``define()`` value is emitted: quoted string, bare bool/int, or raw PHP."""
+
     STRING = "string"
     BOOL = "bool"
     INT = "int"
@@ -51,6 +55,7 @@ class WPConstantTypeChoices(ChoiceSet):
 
 class WPOptionFormatChoices(ChoiceSet):
     """How a ``wp_options`` value is written: a scalar string, or JSON for a structured (serialized) value."""
+
     STRING = "string"
     JSON = "json"
     CHOICES = [
@@ -61,6 +66,7 @@ class WPOptionFormatChoices(ChoiceSet):
 
 class RelocationStateChoices(ChoiceSet):
     """Lifecycle of the WP content-directory relocation the tofu-wordpress provider performs."""
+
     IN_PLACE = "in_place"
     RELOCATING = "relocating"
     RELOCATED = "relocated"
@@ -74,6 +80,7 @@ class RelocationStateChoices(ChoiceSet):
 class FPMProfileChoices(ChoiceSet):
     """PHP-FPM + OPcache traffic-tier profile (low/medium/high). Sized data-driven from the live
     fleet's 30-day Proxmox RRD + Apache pageviews; workers track cacheability, not raw pageviews."""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"

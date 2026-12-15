@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): the exactly-one-host clean() rule, uniqueness
 constraints, defaults, str/url, and cascade behaviour."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -8,12 +9,20 @@ from django.test import TestCase
 from utilities.testing import create_test_device
 
 from netbox_wordpress.choices import (
-    PluginSourceChoices, PluginStateChoices, RelocationStateChoices, WPConstantTypeChoices,
+    PluginSourceChoices,
+    PluginStateChoices,
+    RelocationStateChoices,
+    WPConstantTypeChoices,
     WPOptionFormatChoices,
 )
 from netbox_wordpress.models import (
-    WordPressConstant, WordPressContentDirectory, WordPressMuPlugin, WordPressOption, WordPressPlugin,
-    WordPressSite, WordPressTheme,
+    WordPressConstant,
+    WordPressContentDirectory,
+    WordPressMuPlugin,
+    WordPressOption,
+    WordPressPlugin,
+    WordPressSite,
+    WordPressTheme,
 )
 from netbox_wordpress.tests.utils import create_test_vm, create_wp_site
 
@@ -39,8 +48,13 @@ class WordPressSiteModelTest(TestCase):
 
     def test_security_and_tuning_fields_persist(self):
         s = WordPressSite.objects.create(
-            name="hardened", device=create_test_device("d-hard"), login_slug="KzfYwpdC",
-            install_path="/var/www/html", safe_opt=True, prod_hardening=True, enable_hsts=True,
+            name="hardened",
+            device=create_test_device("d-hard"),
+            login_slug="KzfYwpdC",
+            install_path="/var/www/html",
+            safe_opt=True,
+            prod_hardening=True,
+            enable_hsts=True,
             trusted_proxies="192.168.255.1,10.0.0.0/8",
         )
         s.refresh_from_db()
@@ -90,7 +104,9 @@ class WordPressConstantModelTest(TestCase):
         self.assertIn("/plugins/wordpress/constants/", c.get_absolute_url())
 
     def test_unique_per_site_name(self):
-        WordPressConstant.objects.create(site=self.site, name="DISABLE_WP_CRON", value="true", value_type=WPConstantTypeChoices.BOOL)
+        WordPressConstant.objects.create(
+            site=self.site, name="DISABLE_WP_CRON", value="true", value_type=WPConstantTypeChoices.BOOL
+        )
         with self.assertRaises(IntegrityError), transaction.atomic():
             WordPressConstant.objects.create(site=self.site, name="DISABLE_WP_CRON", value="true")
 
@@ -116,7 +132,10 @@ class WordPressOptionModelTest(TestCase):
 
     def test_nested_key_str(self):
         o = WordPressOption.objects.create(
-            site=self.site, name="wpseo", key_path="enable_xml_sitemap", value="true",
+            site=self.site,
+            name="wpseo",
+            key_path="enable_xml_sitemap",
+            value="true",
             value_format=WPOptionFormatChoices.JSON,
         )
         self.assertEqual(str(o), f"{self.site}: wpseo.enable_xml_sitemap")
@@ -134,10 +153,14 @@ class WordPressOptionModelTest(TestCase):
         self.assertEqual(WordPressOption.objects.filter(name="blogdescription").count(), 2)
 
     def test_clean_json_value_must_parse(self):
-        bad = WordPressOption(site=self.site, name="wpseo", key_path="k", value="{not json", value_format=WPOptionFormatChoices.JSON)
+        bad = WordPressOption(
+            site=self.site, name="wpseo", key_path="k", value="{not json", value_format=WPOptionFormatChoices.JSON
+        )
         with self.assertRaises(ValidationError):
             bad.clean()
-        WordPressOption(site=self.site, name="wpseo", key_path="k", value='{"a": [1, 2]}', value_format=WPOptionFormatChoices.JSON).clean()
+        WordPressOption(
+            site=self.site, name="wpseo", key_path="k", value='{"a": [1, 2]}', value_format=WPOptionFormatChoices.JSON
+        ).clean()
 
     def test_clean_string_value_not_parsed(self):
         WordPressOption(site=self.site, name="blogname", value="{not json").clean()  # no raise
@@ -173,8 +196,13 @@ class WordPressPluginThemeModelTest(TestCase):
             WordPressPlugin.objects.create(site=self.site, slug="jetpack")
 
     def _forgejo(self, **overrides):
-        fields = {"site": self.site, "slug": "wp-woo-scan-in", "source": PluginSourceChoices.FORGEJO,
-                  "repository": "ObsessedMediaGroup/wp-woo-scan-in", "commit": "1b6587a9f29c99e1c1d7850f4f20b9e3399407bf"}
+        fields = {
+            "site": self.site,
+            "slug": "wp-woo-scan-in",
+            "source": PluginSourceChoices.FORGEJO,
+            "repository": "ObsessedMediaGroup/wp-woo-scan-in",
+            "commit": "1b6587a9f29c99e1c1d7850f4f20b9e3399407bf",
+        }
         return WordPressPlugin(**(fields | overrides))
 
     def test_plugin_forgejo_source_valid(self):
@@ -205,8 +233,13 @@ class WordPressPluginThemeModelTest(TestCase):
         self.assertIn("repository", cm.exception.message_dict)
 
     def test_plugin_other_sources_reject_forgejo_fields(self):
-        p = WordPressPlugin(site=self.site, slug="woocommerce", source=PluginSourceChoices.WPORG,
-                            repository="ObsessedMediaGroup/x", commit="1b6587a9f29c99e1c1d7850f4f20b9e3399407bf")
+        p = WordPressPlugin(
+            site=self.site,
+            slug="woocommerce",
+            source=PluginSourceChoices.WPORG,
+            repository="ObsessedMediaGroup/x",
+            commit="1b6587a9f29c99e1c1d7850f4f20b9e3399407bf",
+        )
         with self.assertRaises(ValidationError) as cm:
             p.full_clean()
         self.assertEqual(set(cm.exception.message_dict), {"repository", "commit"})
@@ -219,15 +252,24 @@ class WordPressPluginThemeModelTest(TestCase):
         self.assertEqual(WordPressPlugin.objects.get(pk=p.pk).source, "premium")
 
     def test_plugin_premium_rejects_source_url(self):
-        p = WordPressPlugin(site=self.site, slug="gravityforms", source=PluginSourceChoices.PREMIUM,
-                            source_url="https://example.com/gf.zip")
+        p = WordPressPlugin(
+            site=self.site,
+            slug="gravityforms",
+            source=PluginSourceChoices.PREMIUM,
+            source_url="https://example.com/gf.zip",
+        )
         with self.assertRaises(ValidationError) as cm:
             p.full_clean()
         self.assertEqual(set(cm.exception.message_dict), {"source_url"})
 
     def test_plugin_premium_rejects_forgejo_fields(self):
-        p = WordPressPlugin(site=self.site, slug="gravityforms", source=PluginSourceChoices.PREMIUM,
-                            repository="ObsessedMediaGroup/x", commit="1b6587a9f29c99e1c1d7850f4f20b9e3399407bf")
+        p = WordPressPlugin(
+            site=self.site,
+            slug="gravityforms",
+            source=PluginSourceChoices.PREMIUM,
+            repository="ObsessedMediaGroup/x",
+            commit="1b6587a9f29c99e1c1d7850f4f20b9e3399407bf",
+        )
         with self.assertRaises(ValidationError) as cm:
             p.full_clean()
         self.assertEqual(set(cm.exception.message_dict), {"repository", "commit"})
@@ -239,8 +281,9 @@ class WordPressPluginThemeModelTest(TestCase):
         self.assertEqual(t.get_source_color(), "orange")
 
     def test_theme_premium_rejects_source_url(self):
-        t = WordPressTheme(site=self.site, slug="ohio", source=PluginSourceChoices.PREMIUM,
-                           source_url="https://example.com/ohio.zip")
+        t = WordPressTheme(
+            site=self.site, slug="ohio", source=PluginSourceChoices.PREMIUM, source_url="https://example.com/ohio.zip"
+        )
         with self.assertRaises(ValidationError) as cm:
             t.full_clean()
         self.assertEqual(set(cm.exception.message_dict), {"source_url"})
@@ -250,7 +293,12 @@ class WordPressPluginThemeModelTest(TestCase):
         t.full_clean()
 
     def test_theme_defaults_and_url(self):
-        t = WordPressTheme.objects.create(site=self.site, slug="twentytwentyfour", source=PluginSourceChoices.ZIP, source_url="https://example.com/t.zip")
+        t = WordPressTheme.objects.create(
+            site=self.site,
+            slug="twentytwentyfour",
+            source=PluginSourceChoices.ZIP,
+            source_url="https://example.com/t.zip",
+        )
         self.assertEqual(t.state, PluginStateChoices.PRESENT_INACTIVE)
         self.assertEqual(t.get_state_color(), "gray")
         self.assertEqual(t.get_source_color(), "gray")
@@ -311,8 +359,17 @@ class WordPressMuPluginModelTest(TestCase):
         cls.site = create_wp_site("thebracoach.ca")
 
     def _mu(self, **kw):
-        return WordPressMuPlugin(**{"site": self.site, "name": "bracoach-square-guard.php", "repository": REPO, "commit": COMMIT,
-                                     "source_path": GUARD_PATH, "sha256": SHA, **kw})
+        return WordPressMuPlugin(
+            **{
+                "site": self.site,
+                "name": "bracoach-square-guard.php",
+                "repository": REPO,
+                "commit": COMMIT,
+                "source_path": GUARD_PATH,
+                "sha256": SHA,
+                **kw,
+            }
+        )
 
     def _assert_invalid(self, field, **kw):
         with self.assertRaises(ValidationError) as cm:

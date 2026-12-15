@@ -3,19 +3,34 @@ from netbox.api.viewsets import NetBoxModelViewSet
 
 from .. import filtersets
 from ..models import (
-    WordPressConstant, WordPressContentDirectory, WordPressMuPlugin, WordPressOption, WordPressPlugin,
-    WordPressSite, WordPressTheme,
+    WordPressConstant,
+    WordPressContentDirectory,
+    WordPressMuPlugin,
+    WordPressOption,
+    WordPressPlugin,
+    WordPressSite,
+    WordPressTheme,
 )
 from .serializers import (
-    WordPressConstantSerializer, WordPressContentDirectorySerializer, WordPressMuPluginSerializer,
-    WordPressOptionSerializer, WordPressPluginSerializer, WordPressSiteSerializer, WordPressThemeSerializer,
+    WordPressConstantSerializer,
+    WordPressContentDirectorySerializer,
+    WordPressMuPluginSerializer,
+    WordPressOptionSerializer,
+    WordPressPluginSerializer,
+    WordPressSiteSerializer,
+    WordPressThemeSerializer,
 )
 
 
 class WordPressSiteViewSet(NetBoxModelViewSet):
     queryset = WordPressSite.objects.prefetch_related(
-        "device", "virtual_machine", "service_instance", "object_cache_instance", "database",
-        "db_user", "tags",
+        "device",
+        "virtual_machine",
+        "service_instance",
+        "object_cache_instance",
+        "database",
+        "db_user",
+        "tags",
     )
     serializer_class = WordPressSiteSerializer
     filterset_class = filtersets.WordPressSiteFilterSet

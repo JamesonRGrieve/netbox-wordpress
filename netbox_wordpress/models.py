@@ -9,6 +9,7 @@ netbox-services / netbox-database and are referenced by FK — never duplicated 
 SECRET POLICY: AUTH salts are an OpenBao path in ``WordPressSite.salt_ref`` (never the salt values);
 the DB password lives in ``netbox_database.DatabaseUser.credential_ref``. Secret values never live here.
 """
+
 import json
 
 from django.core.exceptions import ValidationError
@@ -18,21 +19,25 @@ from django.urls import reverse
 from netbox.models import NetBoxModel
 
 from .choices import (
-    FPMProfileChoices, PluginSourceChoices, PluginStateChoices, RelocationStateChoices,
-    WPConstantTypeChoices, WPOptionFormatChoices,
+    FPMProfileChoices,
+    PluginSourceChoices,
+    PluginStateChoices,
+    RelocationStateChoices,
+    WPConstantTypeChoices,
+    WPOptionFormatChoices,
 )
 
 DEFAULT_TABLE_PREFIX = "wp_"
 DEFAULT_CONTENT_DIR = "/var/www/html/wp-content"
 DEFAULT_LOGIN_PATH = "wp-login.php"
-MUPLUGIN_NAME_VALIDATOR = RegexValidator(
-    r"^[A-Za-z0-9][A-Za-z0-9._-]*\.php$", "A bare .php file name (no slashes)."
-)
+MUPLUGIN_NAME_VALIDATOR = RegexValidator(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.php$", "A bare .php file name (no slashes).")
 REPO_RELATIVE_PATH_VALIDATOR = RegexValidator(
     r"^(?!/)(?!(?:.*/)?\.\.(?:/|$)).+$", "A repo-relative path: no leading / and no .. segments."
 )
 SHA256_VALIDATOR = RegexValidator(r"^[0-9a-f]{64}$", "Lowercase hex sha256 (64 chars).")
-REPOSITORY_VALIDATOR = RegexValidator(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$", "<Org>/<repo>, e.g. TheBraCoach/bracoach-square-sync.")
+REPOSITORY_VALIDATOR = RegexValidator(
+    r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$", "<Org>/<repo>, e.g. TheBraCoach/bracoach-square-sync."
+)
 COMMIT_VALIDATOR = RegexValidator(r"^[0-9a-f]{40}$", "A full lowercase 40-hex commit id.")
 
 
@@ -46,38 +51,56 @@ class WordPressSite(NetBoxModel):
 
     name = models.CharField(max_length=128, unique=True, help_text="Unique site identifier.")
     device = models.ForeignKey(
-        "dcim.Device", on_delete=models.PROTECT, null=True, blank=True,
-        related_name="wordpress_sites", help_text="Host device (mutually exclusive with virtual_machine).",
+        "dcim.Device",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="wordpress_sites",
+        help_text="Host device (mutually exclusive with virtual_machine).",
     )
     virtual_machine = models.ForeignKey(
-        "virtualization.VirtualMachine", on_delete=models.PROTECT, null=True, blank=True,
-        related_name="wordpress_sites", help_text="Host VM/CT (mutually exclusive with device).",
+        "virtualization.VirtualMachine",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="wordpress_sites",
+        help_text="Host VM/CT (mutually exclusive with device).",
     )
     service_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.PROTECT, null=True, blank=True,
-        related_name="wordpress_sites", help_text="The running WordPress service instance (netbox-services).",
+        "netbox_services.ServiceInstance",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="wordpress_sites",
+        help_text="The running WordPress service instance (netbox-services).",
     )
     site_url = models.URLField(blank=True, help_text="Public site URL (WP_HOME / siteurl).")
     wp_version = models.CharField(max_length=32, blank=True, help_text="Target WordPress core version.")
-    table_prefix = models.CharField(
-        max_length=64, default=DEFAULT_TABLE_PREFIX, help_text="wp-config $table_prefix."
-    )
+    table_prefix = models.CharField(max_length=64, default=DEFAULT_TABLE_PREFIX, help_text="wp-config $table_prefix.")
     is_multisite = models.BooleanField(default=False, help_text="WP Multisite (network) enabled.")
     database = models.ForeignKey(
-        "netbox_database.Database", on_delete=models.PROTECT, null=True, blank=True,
-        related_name="wordpress_sites", help_text="Backing database (netbox-database).",
+        "netbox_database.Database",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="wordpress_sites",
+        help_text="Backing database (netbox-database).",
     )
     db_user = models.ForeignKey(
-        "netbox_database.DatabaseUser", on_delete=models.PROTECT, null=True, blank=True,
-        related_name="wordpress_sites", help_text="DB user (netbox-database); password is credential_ref there.",
+        "netbox_database.DatabaseUser",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="wordpress_sites",
+        help_text="DB user (netbox-database); password is credential_ref there.",
     )
     fpm_profile = models.CharField(
-        max_length=8, choices=FPMProfileChoices, blank=True,
+        max_length=8,
+        choices=FPMProfileChoices,
+        blank=True,
         help_text="PHP-FPM/OPcache traffic tier (low/medium/high) — from the fleet tiering.",
     )
-    wp_memory_limit = models.CharField(
-        max_length=16, blank=True, help_text="WP_MEMORY_LIMIT, e.g. 256M."
-    )
+    wp_memory_limit = models.CharField(max_length=16, blank=True, help_text="WP_MEMORY_LIMIT, e.g. 256M.")
     prod_hardening = models.BooleanField(
         default=False, help_text="Production server-security umbrella (FORCE_SSL_ADMIN, fail2ban, remoteip, …)."
     )
@@ -85,16 +108,21 @@ class WordPressSite(NetBoxModel):
         max_length=255, blank=True, help_text="OpenBao path for the AUTH salts — NEVER the salt values."
     )
     login_slug = models.CharField(
-        max_length=64, blank=True,
+        max_length=64,
+        blank=True,
         help_text="Hidden-login slug (wps-hide-login whl_page); blank = default wp-login.php.",
     )
     install_path = models.CharField(
-        max_length=255, blank=True,
+        max_length=255,
+        blank=True,
         help_text="WP core / Apache DocumentRoot path (e.g. /var/www/html); blank = provider docroot "
         "default. A change is a whole-install relocation the provider performs safely.",
     )
     object_cache_instance = models.ForeignKey(
-        "netbox_services.ServiceInstance", on_delete=models.PROTECT, null=True, blank=True,
+        "netbox_services.ServiceInstance",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
         related_name="wordpress_object_cache_sites",
         help_text="Backing object-cache (Valkey/Redis) service instance; the WP_REDIS_* constants target it.",
     )
@@ -104,7 +132,8 @@ class WordPressSite(NetBoxModel):
         "async-runner off, OPcache.",
     )
     trusted_proxies = models.CharField(
-        max_length=255, blank=True,
+        max_length=255,
+        blank=True,
         help_text="Comma-separated trusted proxy IPs/CIDRs for mod_remoteip (e.g. the HAProxy IP); "
         "applied when prod_hardening.",
     )
@@ -134,9 +163,7 @@ class WordPressSite(NetBoxModel):
     def clean(self):
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
-            raise ValidationError(
-                "A WordPress site must be bound to exactly one of a device or a virtual machine."
-            )
+            raise ValidationError("A WordPress site must be bound to exactly one of a device or a virtual machine.")
 
 
 class WordPressConstant(NetBoxModel):
@@ -148,9 +175,7 @@ class WordPressConstant(NetBoxModel):
     site = models.ForeignKey(WordPressSite, on_delete=models.CASCADE, related_name="constants")
     name = models.CharField(max_length=128, help_text="Constant name, e.g. WP_DEBUG.")
     value = models.CharField(max_length=255, help_text="Constant value (as declared for value_type).")
-    value_type = models.CharField(
-        max_length=8, choices=WPConstantTypeChoices, default=WPConstantTypeChoices.STRING
-    )
+    value_type = models.CharField(max_length=8, choices=WPConstantTypeChoices, default=WPConstantTypeChoices.STRING)
 
     class Meta:
         ordering = ["site", "name"]
@@ -182,14 +207,13 @@ class WordPressOption(NetBoxModel):
     site = models.ForeignKey(WordPressSite, on_delete=models.CASCADE, related_name="options")
     name = models.CharField(max_length=191, help_text="Option name (wp_options.option_name), e.g. wpseo.")
     key_path = models.CharField(
-        max_length=255, blank=True,
+        max_length=255,
+        blank=True,
         help_text="Dotted path to one nested key of a structured option (e.g. enable_xml_sitemap); "
         "blank = the whole option.",
     )
     value = models.TextField(help_text="Declared value (a string, or JSON when value_format is json).")
-    value_format = models.CharField(
-        max_length=8, choices=WPOptionFormatChoices, default=WPOptionFormatChoices.STRING
-    )
+    value_format = models.CharField(max_length=8, choices=WPOptionFormatChoices, default=WPOptionFormatChoices.STRING)
 
     class Meta:
         ordering = ["site", "name", "key_path"]
@@ -229,19 +253,23 @@ class WordPressPlugin(NetBoxModel):
     slug = models.CharField(max_length=128, help_text="Plugin slug, e.g. woocommerce.")
     version = models.CharField(max_length=32, blank=True, help_text="Pinned version (blank = track latest).")
     state = models.CharField(
-        max_length=16, choices=PluginStateChoices, default=PluginStateChoices.ACTIVE,
+        max_length=16,
+        choices=PluginStateChoices,
+        default=PluginStateChoices.ACTIVE,
         help_text="Declared install-state: absent (remove) / present_inactive / active.",
     )
-    source = models.CharField(
-        max_length=8, choices=PluginSourceChoices, default=PluginSourceChoices.WPORG
-    )
+    source = models.CharField(max_length=8, choices=PluginSourceChoices, default=PluginSourceChoices.WPORG)
     source_url = models.URLField(blank=True, help_text="Fetch URL for url/zip sources.")
     repository = models.CharField(
-        max_length=200, blank=True, validators=[REPOSITORY_VALIDATOR],
+        max_length=200,
+        blank=True,
+        validators=[REPOSITORY_VALIDATOR],
         help_text="Forgejo source: the repository, <Org>/<repo>.",
     )
     commit = models.CharField(
-        max_length=40, blank=True, validators=[COMMIT_VALIDATOR],
+        max_length=40,
+        blank=True,
+        validators=[COMMIT_VALIDATOR],
         help_text="Forgejo source: the pinned commit id (full 40 hex).",
     )
 
@@ -273,7 +301,8 @@ class WordPressPlugin(NetBoxModel):
             errors = {f: "Required for a Forgejo source." for f in ("repository", "commit") if not getattr(self, f)}
             errors |= {
                 f: "Leave blank for a Forgejo source (the commit pins the code)."
-                for f in ("version", "source_url") if getattr(self, f)
+                for f in ("version", "source_url")
+                if getattr(self, f)
             }
         else:
             errors = {f: "Only used by a Forgejo source." for f in ("repository", "commit") if getattr(self, f)}
@@ -291,18 +320,19 @@ class WordPressMuPlugin(NetBoxModel):
 
     site = models.ForeignKey(WordPressSite, on_delete=models.CASCADE, related_name="muplugins")
     name = models.CharField(
-        max_length=128, validators=[MUPLUGIN_NAME_VALIDATOR],
+        max_length=128,
+        validators=[MUPLUGIN_NAME_VALIDATOR],
         help_text="File name in wp-content/mu-plugins/, e.g. bracoach-square-guard.php.",
     )
     repository = models.CharField(
-        max_length=200, validators=[REPOSITORY_VALIDATOR],
+        max_length=200,
+        validators=[REPOSITORY_VALIDATOR],
         help_text="Forgejo repository holding the file, <Org>/<repo>.",
     )
-    commit = models.CharField(
-        max_length=40, validators=[COMMIT_VALIDATOR], help_text="Pinned commit id (full 40 hex)."
-    )
+    commit = models.CharField(max_length=40, validators=[COMMIT_VALIDATOR], help_text="Pinned commit id (full 40 hex).")
     source_path = models.CharField(
-        max_length=255, validators=[REPO_RELATIVE_PATH_VALIDATOR],
+        max_length=255,
+        validators=[REPO_RELATIVE_PATH_VALIDATOR],
         help_text="Path of the file inside the repository (no leading /, no ..).",
     )
     sha256 = models.CharField(
@@ -336,12 +366,12 @@ class WordPressTheme(NetBoxModel):
     slug = models.CharField(max_length=128, help_text="Theme slug, e.g. twentytwentyfour.")
     version = models.CharField(max_length=32, blank=True, help_text="Pinned version (blank = track latest).")
     state = models.CharField(
-        max_length=16, choices=PluginStateChoices, default=PluginStateChoices.PRESENT_INACTIVE,
+        max_length=16,
+        choices=PluginStateChoices,
+        default=PluginStateChoices.PRESENT_INACTIVE,
         help_text="Declared install-state: absent (remove) / present_inactive / active (current theme).",
     )
-    source = models.CharField(
-        max_length=8, choices=PluginSourceChoices, default=PluginSourceChoices.WPORG
-    )
+    source = models.CharField(max_length=8, choices=PluginSourceChoices, default=PluginSourceChoices.WPORG)
     source_url = models.URLField(blank=True, help_text="Fetch URL for url/zip sources.")
 
     class Meta:
@@ -387,9 +417,7 @@ class WordPressContentDirectory(NetBoxModel):
     health check → on any failure, roll back to ``content_dir`` and revert the defines. On success
     the provider sets ``content_dir = target_content_dir`` and ``relocation_state = relocated``."""
 
-    site = models.OneToOneField(
-        WordPressSite, on_delete=models.CASCADE, related_name="content_directory"
-    )
+    site = models.OneToOneField(WordPressSite, on_delete=models.CASCADE, related_name="content_directory")
     content_dir = models.CharField(
         max_length=255, default=DEFAULT_CONTENT_DIR, help_text="Current WP_CONTENT_DIR absolute path."
     )

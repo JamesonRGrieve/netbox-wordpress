@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Real-object builders for the NetBox test DB (no mocks). WordPressSite host-binds to a real
 dcim.Device or virtualization.VirtualMachine; these helpers mint them cheaply."""
+
 from utilities.testing import create_test_device
 from virtualization.models import Cluster, ClusterType, VirtualMachine
 
