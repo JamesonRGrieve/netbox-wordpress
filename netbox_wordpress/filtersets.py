@@ -5,6 +5,7 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from netbox_database.models import Database, DatabaseUser
 from netbox_services.models import ServiceInstance
+from netbox_services.orm import all_of
 from virtualization.models import VirtualMachine
 
 from .choices import (
@@ -31,12 +32,12 @@ from .models import (
 
 class _SiteFilterMixin(NetBoxModelFilterSet):
     site_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="site", queryset=WordPressSite.objects.all(), label="Site (ID)"
+        field_name="site", queryset=all_of(WordPressSite), label="Site (ID)"
     )
     site = django_filters.ModelMultipleChoiceFilter(
         field_name="site__name",
         to_field_name="name",
-        queryset=WordPressSite.objects.all(),
+        queryset=all_of(WordPressSite),
         label="Site (name)",
     )
 
@@ -48,22 +49,22 @@ class WordPressSiteFilterSet(NetBoxModelFilterSet):
     fpm_profile = django_filters.MultipleChoiceFilter(choices=FPMProfileChoices)
     # Explicit FK-by-PK filters (django-filter does not derive `<fk>_id` from a bare FK).
     device_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="device", queryset=Device.objects.all(), label="Device (ID)"
+        field_name="device", queryset=all_of(Device), label="Device (ID)"
     )
     virtual_machine_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="virtual_machine", queryset=VirtualMachine.objects.all(), label="Virtual Machine (ID)"
+        field_name="virtual_machine", queryset=all_of(VirtualMachine), label="Virtual Machine (ID)"
     )
     service_instance_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="service_instance", queryset=ServiceInstance.objects.all(), label="Service Instance (ID)"
+        field_name="service_instance", queryset=all_of(ServiceInstance), label="Service Instance (ID)"
     )
     object_cache_instance_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="object_cache_instance", queryset=ServiceInstance.objects.all(), label="Object Cache Instance (ID)"
+        field_name="object_cache_instance", queryset=all_of(ServiceInstance), label="Object Cache Instance (ID)"
     )
     database_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="database", queryset=Database.objects.all(), label="Database (ID)"
+        field_name="database", queryset=all_of(Database), label="Database (ID)"
     )
     db_user_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="db_user", queryset=DatabaseUser.objects.all(), label="DB User (ID)"
+        field_name="db_user", queryset=all_of(DatabaseUser), label="DB User (ID)"
     )
 
     class Meta:

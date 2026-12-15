@@ -2,11 +2,14 @@
 """Model tests against a real DB (no mocks): the exactly-one-host clean() rule, uniqueness
 constraints, defaults, str/url, and cascade behaviour."""
 
+from typing import Any
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
 from netbox_services.models import ServiceCatalog, ServiceInstance
+from netbox_services.orm import manager
 from utilities.testing import create_test_device, create_test_virtualmachine
 
 from netbox_wordpress.choices import (
@@ -436,11 +439,12 @@ class ServiceHostTest(TestCase):
         return {"name": "n3wp"}
 
     def test_host_must_be_the_instance_parent(self) -> None:
-        vm, other = create_test_virtualmachine("svc-host"), create_test_virtualmachine("svc-other")
-        catalog = ServiceCatalog.objects.create(
+        vm: Any = create_test_virtualmachine("svc-host")
+        other: Any = create_test_virtualmachine("svc-other")
+        catalog = manager(ServiceCatalog).create(
             name="n3svc", display_name="N3", default_port=80, playbook="baremetal/install_n3svc.yml"
         )
-        instance = ServiceInstance.objects.create(catalog=catalog, parent=vm, hostname="svc-host")
+        instance = manager(ServiceInstance).create(catalog=catalog, parent=vm, hostname="svc-host")
         WordPressSite(**{**self.base(), "virtual_machine": vm, "service_instance": instance}).clean()
         with self.assertRaises(ValidationError):
             WordPressSite(**{**self.base(), "virtual_machine": other, "service_instance": instance}).clean()
