@@ -17,6 +17,7 @@ from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
+from netbox_services.hostscope import check_service_host
 
 from .choices import (
     FPMProfileChoices,
@@ -160,10 +161,11 @@ class WordPressSite(NetBoxModel):
     def get_fpm_profile_color(self):
         return FPMProfileChoices.colors.get(self.fpm_profile)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
             raise ValidationError("A WordPress site must be bound to exactly one of a device or a virtual machine.")
+        check_service_host(self.service_instance, self.device_id, self.virtual_machine_id)
 
 
 class WordPressConstant(NetBoxModel):

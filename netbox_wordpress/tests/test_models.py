@@ -6,7 +6,8 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
-from utilities.testing import create_test_device
+from netbox_services.models import ServiceCatalog, ServiceInstance
+from utilities.testing import create_test_device, create_test_virtualmachine
 
 from netbox_wordpress.choices import (
     PluginSourceChoices,
@@ -425,3 +426,21 @@ class WordPressMuPluginModelTest(TestCase):
         self._mu(site=s).save()
         s.delete()
         self.assertFalse(WordPressMuPlugin.objects.filter(site__name="mu-cascade").exists())
+
+
+class ServiceHostTest(TestCase):
+    """Design rule 7 (N3): a WordPressSite with a service instance runs on that instance's parent."""
+
+    @staticmethod
+    def base() -> dict[str, object]:
+        return {"name": "n3wp"}
+
+    def test_host_must_be_the_instance_parent(self) -> None:
+        vm, other = create_test_virtualmachine("svc-host"), create_test_virtualmachine("svc-other")
+        catalog = ServiceCatalog.objects.create(
+            name="n3svc", display_name="N3", default_port=80, playbook="baremetal/install_n3svc.yml"
+        )
+        instance = ServiceInstance.objects.create(catalog=catalog, parent=vm, hostname="svc-host")
+        WordPressSite(**{**self.base(), "virtual_machine": vm, "service_instance": instance}).clean()
+        with self.assertRaises(ValidationError):
+            WordPressSite(**{**self.base(), "virtual_machine": other, "service_instance": instance}).clean()
