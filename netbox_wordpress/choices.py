@@ -14,13 +14,13 @@ class PluginSourceChoices(ChoiceSet):
     FORGEJO = "forgejo"
     # Vendor-licensed or otherwise not on WordPress.org (closed, bundled): adopt only, never fetched.
     PREMIUM = "premium"
-    CHOICES = [
+    CHOICES = (
         (WPORG, "WordPress.org", "blue"),
         (URL, "URL", "cyan"),
         (ZIP, "ZIP upload", "gray"),
         (FORGEJO, "Forgejo (pinned commit)", "purple"),
         (PREMIUM, "Premium / not on WordPress.org (adopt only)", "orange"),
-    ]
+    )
 
 
 class PluginStateChoices(ChoiceSet):
@@ -31,11 +31,11 @@ class PluginStateChoices(ChoiceSet):
     ABSENT = "absent"
     PRESENT_INACTIVE = "present_inactive"
     ACTIVE = "active"
-    CHOICES = [
+    CHOICES = (
         (ABSENT, "Absent", "red"),
         (PRESENT_INACTIVE, "Present (inactive)", "gray"),
         (ACTIVE, "Active", "green"),
-    ]
+    )
 
 
 class WPConstantTypeChoices(ChoiceSet):
@@ -45,12 +45,12 @@ class WPConstantTypeChoices(ChoiceSet):
     BOOL = "bool"
     INT = "int"
     RAW = "raw"
-    CHOICES = [
+    CHOICES = (
         (STRING, "String", "blue"),
         (BOOL, "Boolean", "green"),
         (INT, "Integer", "purple"),
         (RAW, "Raw PHP", "orange"),
-    ]
+    )
 
 
 class WPOptionFormatChoices(ChoiceSet):
@@ -58,10 +58,10 @@ class WPOptionFormatChoices(ChoiceSet):
 
     STRING = "string"
     JSON = "json"
-    CHOICES = [
+    CHOICES = (
         (STRING, "String", "blue"),
         (JSON, "JSON", "purple"),
-    ]
+    )
 
 
 class RelocationStateChoices(ChoiceSet):
@@ -70,11 +70,11 @@ class RelocationStateChoices(ChoiceSet):
     IN_PLACE = "in_place"
     RELOCATING = "relocating"
     RELOCATED = "relocated"
-    CHOICES = [
+    CHOICES = (
         (IN_PLACE, "In place", "gray"),
         (RELOCATING, "Relocating", "orange"),
         (RELOCATED, "Relocated", "green"),
-    ]
+    )
 
 
 class FPMProfileChoices(ChoiceSet):
@@ -84,8 +84,8 @@ class FPMProfileChoices(ChoiceSet):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
-    CHOICES = [
+    CHOICES = (
         (LOW, "Low", "green"),
         (MEDIUM, "Medium", "blue"),
         (HIGH, "High", "orange"),
-    ]
+    )

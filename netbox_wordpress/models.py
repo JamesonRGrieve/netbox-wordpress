@@ -149,7 +149,7 @@ class WordPressSite(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "WordPress Site"
 
     def __str__(self):
@@ -180,14 +180,14 @@ class WordPressConstant(NetBoxModel):
     value_type = models.CharField(max_length=8, choices=WPConstantTypeChoices, default=WPConstantTypeChoices.STRING)
 
     class Meta:
-        ordering = ["site", "name"]
+        ordering = ("site", "name")
         verbose_name = "WordPress Constant"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["site", "name"],
                 name="netbox_wordpress_wordpressconstant_unique_site_name",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.site}: {self.name}"
@@ -218,14 +218,14 @@ class WordPressOption(NetBoxModel):
     value_format = models.CharField(max_length=8, choices=WPOptionFormatChoices, default=WPOptionFormatChoices.STRING)
 
     class Meta:
-        ordering = ["site", "name", "key_path"]
+        ordering = ("site", "name", "key_path")
         verbose_name = "WordPress Option"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["site", "name", "key_path"],
                 name="netbox_wordpress_wordpressoption_unique_site_name_key",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.site}: {self.name}{'.' + self.key_path if self.key_path else ''}"
@@ -276,14 +276,14 @@ class WordPressPlugin(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["site", "slug"]
+        ordering = ("site", "slug")
         verbose_name = "WordPress Plugin"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["site", "slug"],
                 name="netbox_wordpress_wordpressplugin_unique_site_slug",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.site}: {self.slug}"
@@ -343,14 +343,14 @@ class WordPressMuPlugin(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["site", "name"]
+        ordering = ("site", "name")
         verbose_name = "WordPress Must-Use Plugin"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["site", "name"],
                 name="netbox_wordpress_wordpressmuplugin_unique_site_name",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.site}: {self.name}"
@@ -377,14 +377,14 @@ class WordPressTheme(NetBoxModel):
     source_url = models.URLField(blank=True, help_text="Fetch URL for url/zip sources.")
 
     class Meta:
-        ordering = ["site", "slug"]
+        ordering = ("site", "slug")
         verbose_name = "WordPress Theme"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["site", "slug"],
                 name="netbox_wordpress_wordpresstheme_unique_site_slug",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.site}: {self.slug}"
@@ -435,7 +435,7 @@ class WordPressContentDirectory(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["site"]
+        ordering = ("site",)
         verbose_name = "WordPress Content Directory"
 
     def __str__(self):

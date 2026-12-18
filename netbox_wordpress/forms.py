@@ -51,7 +51,7 @@ class WordPressSiteForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressSite
-        fields = [
+        fields = (
             "name",
             "device",
             "virtual_machine",
@@ -74,7 +74,7 @@ class WordPressSiteForm(NetBoxModelForm):
             "salt_ref",
             "site_icon_url",
             "tags",
-        ]
+        )
 
 
 class WordPressOptionForm(NetBoxModelForm):
@@ -84,7 +84,7 @@ class WordPressOptionForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressOption
-        fields = ["site", "name", "key_path", "value", "value_format", "tags"]
+        fields = ("site", "name", "key_path", "value", "value_format", "tags")
 
 
 class WordPressConstantForm(NetBoxModelForm):
@@ -94,7 +94,7 @@ class WordPressConstantForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressConstant
-        fields = ["site", "name", "value", "value_type", "tags"]
+        fields = ("site", "name", "value", "value_type", "tags")
 
 
 class WordPressPluginForm(NetBoxModelForm):
@@ -107,7 +107,7 @@ class WordPressPluginForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressPlugin
-        fields = ["site", "slug", "version", "state", "source", "source_url", "repository", "commit", "tags"]
+        fields = ("site", "slug", "version", "state", "source", "source_url", "repository", "commit", "tags")
 
 
 class WordPressMuPluginForm(NetBoxModelForm):
@@ -121,7 +121,7 @@ class WordPressMuPluginForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressMuPlugin
-        fields = ["site", "name", "repository", "commit", "source_path", "sha256", "description", "tags"]
+        fields = ("site", "name", "repository", "commit", "source_path", "sha256", "description", "tags")
 
 
 class WordPressThemeForm(NetBoxModelForm):
@@ -131,7 +131,7 @@ class WordPressThemeForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressTheme
-        fields = ["site", "slug", "version", "state", "source", "source_url", "tags"]
+        fields = ("site", "slug", "version", "state", "source", "source_url", "tags")
 
 
 class WordPressContentDirectoryForm(NetBoxModelForm):
@@ -144,7 +144,7 @@ class WordPressContentDirectoryForm(NetBoxModelForm):
 
     class Meta:
         model = WordPressContentDirectory
-        fields = [
+        fields = (
             "site",
             "content_dir",
             "uploads_dir",
@@ -152,7 +152,7 @@ class WordPressContentDirectoryForm(NetBoxModelForm):
             "content_url",
             "relocation_state",
             "tags",
-        ]
+        )
 
 
 class WordPressSiteFilterForm(NetBoxModelFilterSetForm):

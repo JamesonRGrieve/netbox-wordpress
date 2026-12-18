@@ -69,7 +69,7 @@ class WordPressSiteFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WordPressSite
-        fields = [
+        fields = (
             "id",
             "name",
             "site_url",
@@ -85,7 +85,7 @@ class WordPressSiteFilterSet(NetBoxModelFilterSet):
             "enable_hsts",
             "salt_ref",
             "site_icon_url",
-        ]
+        )
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(site_url__icontains=value) | Q(wp_version__icontains=value))
@@ -96,7 +96,7 @@ class WordPressConstantFilterSet(_SiteFilterMixin):
 
     class Meta:
         model = WordPressConstant
-        fields = ["id", "name", "value"]
+        fields = ("id", "name", "value")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(value__icontains=value))
@@ -107,7 +107,7 @@ class WordPressOptionFilterSet(_SiteFilterMixin):
 
     class Meta:
         model = WordPressOption
-        fields = ["id", "name", "key_path"]
+        fields = ("id", "name", "key_path")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value) | Q(key_path__icontains=value) | Q(value__icontains=value))
@@ -119,7 +119,7 @@ class WordPressPluginFilterSet(_SiteFilterMixin):
 
     class Meta:
         model = WordPressPlugin
-        fields = ["id", "slug", "version", "state", "source_url", "repository", "commit"]
+        fields = ("id", "slug", "version", "state", "source_url", "repository", "commit")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(slug__icontains=value) | Q(version__icontains=value) | Q(repository__icontains=value))
@@ -128,7 +128,7 @@ class WordPressPluginFilterSet(_SiteFilterMixin):
 class WordPressMuPluginFilterSet(_SiteFilterMixin):
     class Meta:
         model = WordPressMuPlugin
-        fields = ["id", "name", "repository", "commit", "source_path", "sha256"]
+        fields = ("id", "name", "repository", "commit", "source_path", "sha256")
 
     def search(self, queryset, name, value):
         return queryset.filter(
@@ -145,7 +145,7 @@ class WordPressThemeFilterSet(_SiteFilterMixin):
 
     class Meta:
         model = WordPressTheme
-        fields = ["id", "slug", "version", "state", "source_url"]
+        fields = ("id", "slug", "version", "state", "source_url")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(slug__icontains=value) | Q(version__icontains=value))
@@ -156,7 +156,7 @@ class WordPressContentDirectoryFilterSet(_SiteFilterMixin):
 
     class Meta:
         model = WordPressContentDirectory
-        fields = ["id", "content_dir", "uploads_dir", "target_content_dir", "content_url"]
+        fields = ("id", "content_dir", "uploads_dir", "target_content_dir", "content_url")
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(content_dir__icontains=value) | Q(target_content_dir__icontains=value))

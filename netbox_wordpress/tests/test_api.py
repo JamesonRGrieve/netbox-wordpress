@@ -6,6 +6,7 @@ ships no GraphQL type yet. WordPressSite host-binds to a fresh device per row; W
 is 1:1 to a site, so each create_data row targets a fresh site."""
 
 import unittest
+from typing import Any, ClassVar
 
 from utilities.testing import APIViewTestCases, create_test_device
 
@@ -44,8 +45,8 @@ class _CRUD(
 
 class WordPressSiteAPITest(_CRUD):
     model = WordPressSite
-    brief_fields = ["display", "id", "name", "site_url", "url"]
-    bulk_update_data = {"wp_version": "6.5.2"}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "site_url", "url"]
+    bulk_update_data: ClassVar[Any] = {"wp_version": "6.5.2"}
 
     @classmethod
     def setUpTestData(cls):
@@ -84,10 +85,10 @@ class WordPressSiteAPITest(_CRUD):
 
 class WordPressConstantAPITest(_CRUD):
     model = WordPressConstant
-    brief_fields = ["display", "id", "name", "url", "value"]
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "url", "value"]
     # "raw" — a value_type none of the seed constants already has, so every row
     # actually changes (the bulk-update test asserts len(changes) == len(data)).
-    bulk_update_data = {"value_type": "raw"}
+    bulk_update_data: ClassVar[Any] = {"value_type": "raw"}
 
     @classmethod
     def setUpTestData(cls):
@@ -108,9 +109,9 @@ class WordPressConstantAPITest(_CRUD):
 
 class WordPressOptionAPITest(_CRUD):
     model = WordPressOption
-    brief_fields = ["display", "id", "key_path", "name", "url", "value"]
+    brief_fields: ClassVar[Any] = ["display", "id", "key_path", "name", "url", "value"]
     # "json" with a JSON-valid value — every seed row is "string", so each row actually changes.
-    bulk_update_data = {"value_format": "json", "value": "true"}
+    bulk_update_data: ClassVar[Any] = {"value_format": "json", "value": "true"}
 
     @classmethod
     def setUpTestData(cls):
@@ -154,8 +155,8 @@ class WordPressOptionAPITest(_CRUD):
 
 class WordPressPluginAPITest(_CRUD):
     model = WordPressPlugin
-    brief_fields = ["display", "id", "slug", "url", "version"]
-    bulk_update_data = {"state": "present_inactive"}
+    brief_fields: ClassVar[Any] = ["display", "id", "slug", "url", "version"]
+    bulk_update_data: ClassVar[Any] = {"state": "present_inactive"}
 
     @classmethod
     def setUpTestData(cls):
@@ -195,8 +196,8 @@ class WordPressPluginAPITest(_CRUD):
 
 class WordPressMuPluginAPITest(_CRUD):
     model = WordPressMuPlugin
-    brief_fields = ["commit", "display", "id", "name", "sha256", "url"]
-    bulk_update_data = {"description": "pinned in git"}
+    brief_fields: ClassVar[Any] = ["commit", "display", "id", "name", "sha256", "url"]
+    bulk_update_data: ClassVar[Any] = {"description": "pinned in git"}
 
     @classmethod
     def setUpTestData(cls):
@@ -266,9 +267,9 @@ class WordPressMuPluginAPITest(_CRUD):
 
 class WordPressThemeAPITest(_CRUD):
     model = WordPressTheme
-    brief_fields = ["display", "id", "slug", "url", "version"]
+    brief_fields: ClassVar[Any] = ["display", "id", "slug", "url", "version"]
     # "absent" — a state none of the seed themes already has, so every row changes.
-    bulk_update_data = {"state": "absent"}
+    bulk_update_data: ClassVar[Any] = {"state": "absent"}
 
     @classmethod
     def setUpTestData(cls):
@@ -289,8 +290,8 @@ class WordPressThemeAPITest(_CRUD):
 
 class WordPressContentDirectoryAPITest(_CRUD):
     model = WordPressContentDirectory
-    brief_fields = ["content_dir", "display", "id", "site", "url"]
-    bulk_update_data = {"relocation_state": "relocated"}
+    brief_fields: ClassVar[Any] = ["content_dir", "display", "id", "site", "url"]
+    bulk_update_data: ClassVar[Any] = {"relocation_state": "relocated"}
 
     @classmethod
     def setUpTestData(cls):

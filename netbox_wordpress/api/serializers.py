@@ -18,7 +18,7 @@ class WordPressSiteSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressSite
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -47,8 +47,8 @@ class WordPressSiteSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "site_url"]
+        )
+        brief_fields = ("id", "url", "display", "name", "site_url")
 
 
 class WordPressConstantSerializer(NetBoxModelSerializer):
@@ -57,7 +57,7 @@ class WordPressConstantSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressConstant
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -69,8 +69,8 @@ class WordPressConstantSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "value"]
+        )
+        brief_fields = ("id", "url", "display", "name", "value")
 
 
 class WordPressOptionSerializer(NetBoxModelSerializer):
@@ -79,7 +79,7 @@ class WordPressOptionSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressOption
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -92,8 +92,8 @@ class WordPressOptionSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "key_path", "value"]
+        )
+        brief_fields = ("id", "url", "display", "name", "key_path", "value")
 
 
 class WordPressPluginSerializer(NetBoxModelSerializer):
@@ -102,7 +102,7 @@ class WordPressPluginSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressPlugin
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -118,8 +118,8 @@ class WordPressPluginSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "slug", "version"]
+        )
+        brief_fields = ("id", "url", "display", "slug", "version")
 
 
 class WordPressMuPluginSerializer(NetBoxModelSerializer):
@@ -128,7 +128,7 @@ class WordPressMuPluginSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressMuPlugin
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -143,8 +143,8 @@ class WordPressMuPluginSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "commit", "sha256"]
+        )
+        brief_fields = ("id", "url", "display", "name", "commit", "sha256")
 
 
 class WordPressThemeSerializer(NetBoxModelSerializer):
@@ -153,7 +153,7 @@ class WordPressThemeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressTheme
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -167,8 +167,8 @@ class WordPressThemeSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "slug", "version"]
+        )
+        brief_fields = ("id", "url", "display", "slug", "version")
 
 
 class WordPressContentDirectorySerializer(NetBoxModelSerializer):
@@ -179,7 +179,7 @@ class WordPressContentDirectorySerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WordPressContentDirectory
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -193,5 +193,5 @@ class WordPressContentDirectorySerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "site", "content_dir"]
+        )
+        brief_fields = ("id", "url", "display", "site", "content_dir")
