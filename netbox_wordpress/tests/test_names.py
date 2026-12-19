@@ -12,4 +12,6 @@ _TestCase: Any = import_module("django.test").SimpleTestCase
 
 class ModelNamesTest(_TestCase):
     def test_plural(self) -> None:
-        self.assertEqual(str(_models.WordPressContentDirectory._meta.verbose_name_plural), "WordPress Content Directories")
+        self.assertEqual(
+            str(_models.WordPressContentDirectory._meta.verbose_name_plural), "WordPress Content Directories"
+        )
