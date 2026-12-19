@@ -438,6 +438,7 @@ class WordPressContentDirectory(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site"]
         verbose_name = "WordPress Content Directory"
+        verbose_name_plural = "WordPress Content Directories"
 
     def __str__(self):
         return f"{self.site}: {self.content_dir}"
