@@ -11,6 +11,7 @@ the DB password lives in ``netbox_database.DatabaseUser.credential_ref``. Secret
 """
 
 import json
+from typing import ClassVar
 
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
@@ -149,7 +150,7 @@ class WordPressSite(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("name",)
+        ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "WordPress Site"
 
     def __str__(self):
@@ -180,7 +181,7 @@ class WordPressConstant(NetBoxModel):
     value_type = models.CharField(max_length=8, choices=WPConstantTypeChoices, default=WPConstantTypeChoices.STRING)
 
     class Meta:
-        ordering = ("site", "name")
+        ordering: ClassVar[list[str]] = ["site", "name"]
         verbose_name = "WordPress Constant"
         constraints = (
             models.UniqueConstraint(
@@ -218,7 +219,7 @@ class WordPressOption(NetBoxModel):
     value_format = models.CharField(max_length=8, choices=WPOptionFormatChoices, default=WPOptionFormatChoices.STRING)
 
     class Meta:
-        ordering = ("site", "name", "key_path")
+        ordering: ClassVar[list[str]] = ["site", "name", "key_path"]
         verbose_name = "WordPress Option"
         constraints = (
             models.UniqueConstraint(
@@ -276,7 +277,7 @@ class WordPressPlugin(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("site", "slug")
+        ordering: ClassVar[list[str]] = ["site", "slug"]
         verbose_name = "WordPress Plugin"
         constraints = (
             models.UniqueConstraint(
@@ -343,7 +344,7 @@ class WordPressMuPlugin(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ("site", "name")
+        ordering: ClassVar[list[str]] = ["site", "name"]
         verbose_name = "WordPress Must-Use Plugin"
         constraints = (
             models.UniqueConstraint(
@@ -377,7 +378,7 @@ class WordPressTheme(NetBoxModel):
     source_url = models.URLField(blank=True, help_text="Fetch URL for url/zip sources.")
 
     class Meta:
-        ordering = ("site", "slug")
+        ordering: ClassVar[list[str]] = ["site", "slug"]
         verbose_name = "WordPress Theme"
         constraints = (
             models.UniqueConstraint(
@@ -435,7 +436,7 @@ class WordPressContentDirectory(NetBoxModel):
     )
 
     class Meta:
-        ordering = ("site",)
+        ordering: ClassVar[list[str]] = ["site"]
         verbose_name = "WordPress Content Directory"
 
     def __str__(self):
