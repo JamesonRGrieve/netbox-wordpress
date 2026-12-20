@@ -35,7 +35,7 @@ class _CRUD(
     # Plugin API views register under the `plugins-api:<app_label>-api` namespace;
     # without this override the test base reverses `<app_label>-api:…` (no
     # `plugins-api` prefix) → NoReverseMatch. See utilities/testing/api.py.
-    view_namespace = "plugins-api:netbox_wordpress"
+    view_namespace: ClassVar[str] = "plugins-api:netbox_wordpress"
 
     @classmethod
     def setUpClass(cls) -> None:
