@@ -87,6 +87,7 @@ class WordPressSite(NetBoxModel):
         related_name="wordpress_sites",
         help_text="The running WordPress service instance (netbox-services).",
     )
+    service_instance_id: int | None
     site_url: models.URLField[str] = models.URLField(blank=True, help_text="Public site URL (WP_HOME / siteurl).")
     wp_version: models.CharField[str] = models.CharField(
         max_length=32, blank=True, help_text="Target WordPress core version."
@@ -105,6 +106,7 @@ class WordPressSite(NetBoxModel):
         related_name="wordpress_sites",
         help_text="Backing database (netbox-database).",
     )
+    database_id: int | None
     db_user: models.ForeignKey[DatabaseUser | None] = models.ForeignKey(
         "netbox_database.DatabaseUser",
         on_delete=models.PROTECT,
@@ -113,6 +115,7 @@ class WordPressSite(NetBoxModel):
         related_name="wordpress_sites",
         help_text="DB user (netbox-database); password is credential_ref there.",
     )
+    db_user_id: int | None
     fpm_profile: models.CharField[str] = models.CharField(
         max_length=8,
         choices=FPMProfileChoices,
@@ -147,6 +150,7 @@ class WordPressSite(NetBoxModel):
         related_name="wordpress_object_cache_sites",
         help_text="Backing object-cache (Valkey/Redis) service instance; the WP_REDIS_* constants target it.",
     )
+    object_cache_instance_id: int | None
     safe_opt: models.BooleanField[bool] = models.BooleanField(
         default=False,
         help_text="PHP safe-opt hardening: disable_functions, allow_url_fopen off, Action Scheduler "
@@ -288,6 +292,7 @@ class WordPressPlugin(NetBoxModel):
     site: models.ForeignKey[WordPressSite] = models.ForeignKey(
         WordPressSite, on_delete=models.CASCADE, related_name="plugins"
     )
+    site_id: int
     slug: models.CharField[str] = models.CharField(max_length=128, help_text="Plugin slug, e.g. woocommerce.")
     version: models.CharField[str] = models.CharField(
         max_length=32, blank=True, help_text="Pinned version (blank = track latest)."
@@ -411,6 +416,7 @@ class WordPressTheme(NetBoxModel):
     site: models.ForeignKey[WordPressSite] = models.ForeignKey(
         WordPressSite, on_delete=models.CASCADE, related_name="themes"
     )
+    site_id: int
     slug: models.CharField[str] = models.CharField(max_length=128, help_text="Theme slug, e.g. twentytwentyfour.")
     version: models.CharField[str] = models.CharField(
         max_length=32, blank=True, help_text="Pinned version (blank = track latest)."
