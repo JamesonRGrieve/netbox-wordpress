@@ -2,7 +2,14 @@
 # Hand-authored (NetBox disables makemigrations in production). Verify with:
 #   python manage.py makemigrations netbox_wordpress --check --dry-run
 # Adds the "premium" source (adopt-only: never fetched by the pipeline). Choices only; no data change.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 SOURCE_CHOICES = [
     ("wporg", "WordPress.org"),
@@ -14,10 +21,10 @@ SOURCE_CHOICES = [
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_wordpress", "0004_wordpressplugin_forgejo_source"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.AlterField(
             model_name="wordpressplugin",
             name="source",

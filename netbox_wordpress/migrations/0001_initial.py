@@ -4,10 +4,17 @@
 # Re-confirm against the pinned NetBox 4.6: the cross-plugin FK targets
 # netbox_services.ServiceInstance and netbox_database.Database / netbox_database.DatabaseUser
 # (those apps' 0001_initial must have created the tables — hence the dependencies below).
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -19,15 +26,15 @@ _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to
 
 
 class Migration(migrations.Migration):
-    initial = True
-    dependencies = [
+    initial: bool = True
+    dependencies: list[tuple[str, str]] = [
         ("dcim", "0001_initial"),
         ("virtualization", "0001_virtualization"),
         ("extras", "0001_initial"),
         ("netbox_services", "0001_initial"),
         ("netbox_database", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="WordPressSite",
             fields=[
