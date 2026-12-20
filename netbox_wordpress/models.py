@@ -10,6 +10,8 @@ SECRET POLICY: AUTH salts are an OpenBao path in ``WordPressSite.salt_ref`` (nev
 the DB password lives in ``netbox_database.DatabaseUser.credential_ref``. Secret values never live here.
 """
 
+from __future__ import annotations
+
 import json
 from typing import ClassVar
 
@@ -50,6 +52,9 @@ class WordPressSite(NetBoxModel):
     fields here are the universal per-site knobs (table prefix, multisite, FPM tier, memory limit,
     prod-hardening umbrella); the long tail of ``wp-config.php`` defines lives in
     :class:`WordPressConstant` rows."""
+
+    device_id: int | None
+    virtual_machine_id: int | None
 
     name = models.CharField(max_length=128, unique=True, help_text="Unique site identifier.")
     device = models.ForeignKey(
@@ -153,13 +158,13 @@ class WordPressSite(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "WordPress Site"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpresssite", args=[self.pk])
 
-    def get_fpm_profile_color(self):
+    def get_fpm_profile_color(self) -> str | None:
         return FPMProfileChoices.colors.get(self.fpm_profile)
 
     def clean(self) -> None:
@@ -190,13 +195,13 @@ class WordPressConstant(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpressconstant", args=[self.pk])
 
-    def get_value_type_color(self):
+    def get_value_type_color(self) -> str | None:
         return WPConstantTypeChoices.colors.get(self.value_type)
 
 
@@ -228,16 +233,16 @@ class WordPressOption(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.name}{'.' + self.key_path if self.key_path else ''}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpressoption", args=[self.pk])
 
-    def get_value_format_color(self):
+    def get_value_format_color(self) -> str | None:
         return WPOptionFormatChoices.colors.get(self.value_format)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.value_format == WPOptionFormatChoices.JSON:
             try:
@@ -286,19 +291,19 @@ class WordPressPlugin(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.slug}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpressplugin", args=[self.pk])
 
-    def get_source_color(self):
+    def get_source_color(self) -> str | None:
         return PluginSourceChoices.colors.get(self.source)
 
-    def get_state_color(self):
+    def get_state_color(self) -> str | None:
         return PluginStateChoices.colors.get(self.state)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.source == PluginSourceChoices.FORGEJO:
             errors = {f: "Required for a Forgejo source." for f in ("repository", "commit") if not getattr(self, f)}
@@ -353,10 +358,10 @@ class WordPressMuPlugin(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpressmuplugin", args=[self.pk])
 
 
@@ -387,19 +392,19 @@ class WordPressTheme(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.slug}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpresstheme", args=[self.pk])
 
-    def get_source_color(self):
+    def get_source_color(self) -> str | None:
         return PluginSourceChoices.colors.get(self.source)
 
-    def get_state_color(self):
+    def get_state_color(self) -> str | None:
         return PluginStateChoices.colors.get(self.state)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.source == PluginSourceChoices.PREMIUM and self.source_url:
             raise ValidationError({"source_url": "Leave blank for a premium source (the pipeline never fetches it)."})
@@ -440,11 +445,11 @@ class WordPressContentDirectory(NetBoxModel):
         verbose_name = "WordPress Content Directory"
         verbose_name_plural = "WordPress Content Directories"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.site}: {self.content_dir}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_wordpress:wordpresscontentdirectory", args=[self.pk])
 
-    def get_relocation_state_color(self):
+    def get_relocation_state_color(self) -> str | None:
         return RelocationStateChoices.colors.get(self.relocation_state)

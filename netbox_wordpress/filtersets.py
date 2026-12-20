@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django_filters
 from dcim.models import Device
 from django.db.models import Q
@@ -25,6 +29,9 @@ from .models import (
     WordPressSite,
     WordPressTheme,
 )
+
+if TYPE_CHECKING:
+    from django.db.models import QuerySet
 
 # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in Meta.fields,
 # so `?site_id=` would be silently ignored. NetBox convention is `<fk>_id` (by PK).
@@ -87,7 +94,7 @@ class WordPressSiteFilterSet(NetBoxModelFilterSet):
             "site_icon_url",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressSite], name: str, value: str) -> QuerySet[WordPressSite]:
         return queryset.filter(Q(name__icontains=value) | Q(site_url__icontains=value) | Q(wp_version__icontains=value))
 
 
@@ -98,7 +105,7 @@ class WordPressConstantFilterSet(_SiteFilterMixin):
         model = WordPressConstant
         fields = ("id", "name", "value")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressConstant], name: str, value: str) -> QuerySet[WordPressConstant]:
         return queryset.filter(Q(name__icontains=value) | Q(value__icontains=value))
 
 
@@ -109,7 +116,7 @@ class WordPressOptionFilterSet(_SiteFilterMixin):
         model = WordPressOption
         fields = ("id", "name", "key_path")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressOption], name: str, value: str) -> QuerySet[WordPressOption]:
         return queryset.filter(Q(name__icontains=value) | Q(key_path__icontains=value) | Q(value__icontains=value))
 
 
@@ -121,7 +128,7 @@ class WordPressPluginFilterSet(_SiteFilterMixin):
         model = WordPressPlugin
         fields = ("id", "slug", "version", "state", "source_url", "repository", "commit")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressPlugin], name: str, value: str) -> QuerySet[WordPressPlugin]:
         return queryset.filter(Q(slug__icontains=value) | Q(version__icontains=value) | Q(repository__icontains=value))
 
 
@@ -130,7 +137,7 @@ class WordPressMuPluginFilterSet(_SiteFilterMixin):
         model = WordPressMuPlugin
         fields = ("id", "name", "repository", "commit", "source_path", "sha256")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressMuPlugin], name: str, value: str) -> QuerySet[WordPressMuPlugin]:
         return queryset.filter(
             Q(name__icontains=value)
             | Q(repository__icontains=value)
@@ -147,7 +154,7 @@ class WordPressThemeFilterSet(_SiteFilterMixin):
         model = WordPressTheme
         fields = ("id", "slug", "version", "state", "source_url")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[WordPressTheme], name: str, value: str) -> QuerySet[WordPressTheme]:
         return queryset.filter(Q(slug__icontains=value) | Q(version__icontains=value))
 
 
@@ -158,5 +165,7 @@ class WordPressContentDirectoryFilterSet(_SiteFilterMixin):
         model = WordPressContentDirectory
         fields = ("id", "content_dir", "uploads_dir", "target_content_dir", "content_url")
 
-    def search(self, queryset, name, value):
+    def search(
+        self, queryset: QuerySet[WordPressContentDirectory], name: str, value: str
+    ) -> QuerySet[WordPressContentDirectory]:
         return queryset.filter(Q(content_dir__icontains=value) | Q(target_content_dir__icontains=value))

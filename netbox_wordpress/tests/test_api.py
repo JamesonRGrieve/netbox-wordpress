@@ -35,7 +35,7 @@ class _CRUD(
     view_namespace = "plugins-api:netbox_wordpress"
 
     @classmethod
-    def setUpClass(cls):
+    def setUpClass(cls) -> None:
         # _CRUD is an abstract base (no `model`); Django's test loader still
         # collects it. Skip it so only the concrete subclasses run.
         if cls is _CRUD:
@@ -49,7 +49,7 @@ class WordPressSiteAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"wp_version": "6.5.2"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         WordPressSite.objects.bulk_create(
             [WordPressSite(name=f"exist-{i}", device=create_test_device(f"h-{i}")) for i in range(3)]
         )
@@ -91,7 +91,7 @@ class WordPressConstantAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"value_type": "raw"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         site = create_wp_site("const-api")
         WordPressConstant.objects.bulk_create(
             [
@@ -114,7 +114,7 @@ class WordPressOptionAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"value_format": "json", "value": "true"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         site = create_wp_site("option-api")
         WordPressOption.objects.bulk_create(
             [
@@ -141,7 +141,7 @@ class WordPressOptionAPITest(_CRUD):
             },
         ]
 
-    def test_json_value_must_parse(self):
+    def test_json_value_must_parse(self) -> None:
         self.add_permissions("netbox_wordpress.add_wordpressoption")
         site = WordPressSite.objects.get(name="option-api")
         resp = self.client.post(
@@ -159,7 +159,7 @@ class WordPressPluginAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"state": "present_inactive"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         site = create_wp_site("plugin-api")
         WordPressPlugin.objects.bulk_create(
             [
@@ -182,7 +182,7 @@ class WordPressPluginAPITest(_CRUD):
             },
         ]
 
-    def test_forgejo_source_without_commit_is_rejected(self):
+    def test_forgejo_source_without_commit_is_rejected(self) -> None:
         self.add_permissions("netbox_wordpress.add_wordpressplugin")
         site = WordPressSite.objects.get(name="plugin-api")
         resp = self.client.post(
@@ -200,7 +200,7 @@ class WordPressMuPluginAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"description": "pinned in git"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         site = create_wp_site("thebracoach.ca")
         src = {"repository": "TheBraCoach/bracoach-square-sync", "commit": "c" * 40}
         WordPressMuPlugin.objects.bulk_create(
@@ -222,7 +222,7 @@ class WordPressMuPluginAPITest(_CRUD):
             {"site": site.pk, "name": "c.php", "source_path": "c.php", "sha256": "c" * 64, **src},
         ]
 
-    def test_contract_fields(self):
+    def test_contract_fields(self) -> None:
         self.add_permissions("netbox_wordpress.view_wordpressmuplugin")
         obj = WordPressMuPlugin.objects.get(name="m0.php")
         resp = self.client.get(self._get_detail_url(obj), **self.header)
@@ -241,7 +241,7 @@ class WordPressMuPluginAPITest(_CRUD):
             },
         )
 
-    def test_rejects_invalid_values(self):
+    def test_rejects_invalid_values(self) -> None:
         self.add_permissions("netbox_wordpress.add_wordpressmuplugin")
         site = WordPressSite.objects.get(name="thebracoach.ca")
         ok = {
@@ -272,7 +272,7 @@ class WordPressThemeAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"state": "absent"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         site = create_wp_site("theme-api")
         WordPressTheme.objects.bulk_create(
             [
@@ -294,7 +294,7 @@ class WordPressContentDirectoryAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"relocation_state": "relocated"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_wp_site(f"cd-exist-{i}") for i in range(3)]
         WordPressContentDirectory.objects.bulk_create(
             [
