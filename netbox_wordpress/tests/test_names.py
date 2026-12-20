@@ -3,15 +3,11 @@
 
 from __future__ import annotations
 
-from importlib import import_module
-from typing import Any
+from django.test import SimpleTestCase
 
-_models: Any = import_module("netbox_wordpress.models")
-_TestCase: Any = import_module("django.test").SimpleTestCase
+from netbox_wordpress.models import WordPressContentDirectory
 
 
-class ModelNamesTest(_TestCase):
+class ModelNamesTest(SimpleTestCase):
     def test_plural(self) -> None:
-        self.assertEqual(
-            str(_models.WordPressContentDirectory._meta.verbose_name_plural), "WordPress Content Directories"
-        )
+        self.assertEqual(str(WordPressContentDirectory._meta.verbose_name_plural), "WordPress Content Directories")

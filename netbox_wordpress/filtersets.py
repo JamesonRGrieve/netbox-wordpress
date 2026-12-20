@@ -38,10 +38,10 @@ if TYPE_CHECKING:
 
 
 class _SiteFilterMixin(NetBoxModelFilterSet):
-    site_id = django_filters.ModelMultipleChoiceFilter(
+    site_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="site", queryset=all_of(WordPressSite), label="Site (ID)"
     )
-    site = django_filters.ModelMultipleChoiceFilter(
+    site: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="site__name",
         to_field_name="name",
         queryset=all_of(WordPressSite),

@@ -37,7 +37,7 @@ class NetBoxWordPressConfig(PluginConfig):
     max_version = "4.6.99"
     # WordPressSite composes ServiceInstance (HA via HAMirror) + netbox-database Database/DatabaseUser;
     # both are hard dependencies, so failing fast at startup is correct — the netbox-ai pattern.
-    required_plugins = ("netbox_services", "netbox_database")
+    required_plugins: tuple[str, ...] = ("netbox_services", "netbox_database")
 
 
 config = NetBoxWordPressConfig
