@@ -48,9 +48,6 @@ class _SiteFilterMixin(NetBoxModelFilterSet):
         label="Site (name)",
     )
 
-    class Meta:
-        abstract = True
-
 
 class WordPressSiteFilterSet(NetBoxModelFilterSet):
     fpm_profile = django_filters.MultipleChoiceFilter(choices=FPMProfileChoices)

@@ -31,6 +31,11 @@ from netbox_wordpress.models import (
 from netbox_wordpress.tests.utils import create_test_vm, create_wp_site
 
 
+def _related(obj: Any, name: str) -> Any:
+    """A reverse-relation manager, fetched by name (reverse accessors are invisible to the type checker)."""
+    return getattr(obj, name)
+
+
 class WordPressSiteModelTest(TestCase):
     @classmethod
     def setUpTestData(cls) -> None:
@@ -389,7 +394,7 @@ class WordPressMuPluginModelTest(TestCase):
         self.assertEqual((m.repository, m.commit, m.source_path), (REPO, COMMIT, GUARD_PATH))
         self.assertEqual(str(m), "thebracoach.ca: bracoach-square-guard.php")
         self.assertIn("/plugins/wordpress/muplugins/", m.get_absolute_url())
-        self.assertEqual(list(self.site.muplugins.all()), [m])
+        self.assertEqual(list(_related(self.site, "muplugins").all()), [m])
 
     def test_unique_per_site_name(self) -> None:
         self._mu().save()
