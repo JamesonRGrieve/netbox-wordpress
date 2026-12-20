@@ -5,9 +5,12 @@ Composes the explicit CRUD mixins (not the GraphQL-inclusive APIViewTestCase) si
 ships no GraphQL type yet. WordPressSite host-binds to a fresh device per row; WordPressContentDirectory
 is 1:1 to a site, so each create_data row targets a fresh site."""
 
+from __future__ import annotations
+
 import unittest
 from typing import Any, ClassVar
 
+from django.db.models import Model
 from utilities.testing import APIViewTestCases, create_test_device
 
 from netbox_wordpress.models import (
@@ -44,7 +47,7 @@ class _CRUD(
 
 
 class WordPressSiteAPITest(_CRUD):
-    model = WordPressSite
+    model: type[Model] = WordPressSite
     brief_fields: ClassVar[Any] = ["display", "id", "name", "site_url", "url"]
     bulk_update_data: ClassVar[Any] = {"wp_version": "6.5.2"}
 
@@ -84,7 +87,7 @@ class WordPressSiteAPITest(_CRUD):
 
 
 class WordPressConstantAPITest(_CRUD):
-    model = WordPressConstant
+    model: type[Model] = WordPressConstant
     brief_fields: ClassVar[Any] = ["display", "id", "name", "url", "value"]
     # "raw" — a value_type none of the seed constants already has, so every row
     # actually changes (the bulk-update test asserts len(changes) == len(data)).
@@ -108,7 +111,7 @@ class WordPressConstantAPITest(_CRUD):
 
 
 class WordPressOptionAPITest(_CRUD):
-    model = WordPressOption
+    model: type[Model] = WordPressOption
     brief_fields: ClassVar[Any] = ["display", "id", "key_path", "name", "url", "value"]
     # "json" with a JSON-valid value — every seed row is "string", so each row actually changes.
     bulk_update_data: ClassVar[Any] = {"value_format": "json", "value": "true"}
@@ -154,7 +157,7 @@ class WordPressOptionAPITest(_CRUD):
 
 
 class WordPressPluginAPITest(_CRUD):
-    model = WordPressPlugin
+    model: type[Model] = WordPressPlugin
     brief_fields: ClassVar[Any] = ["display", "id", "slug", "url", "version"]
     bulk_update_data: ClassVar[Any] = {"state": "present_inactive"}
 
@@ -195,7 +198,7 @@ class WordPressPluginAPITest(_CRUD):
 
 
 class WordPressMuPluginAPITest(_CRUD):
-    model = WordPressMuPlugin
+    model: type[Model] = WordPressMuPlugin
     brief_fields: ClassVar[Any] = ["commit", "display", "id", "name", "sha256", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "pinned in git"}
 
@@ -266,7 +269,7 @@ class WordPressMuPluginAPITest(_CRUD):
 
 
 class WordPressThemeAPITest(_CRUD):
-    model = WordPressTheme
+    model: type[Model] = WordPressTheme
     brief_fields: ClassVar[Any] = ["display", "id", "slug", "url", "version"]
     # "absent" — a state none of the seed themes already has, so every row changes.
     bulk_update_data: ClassVar[Any] = {"state": "absent"}
@@ -289,7 +292,7 @@ class WordPressThemeAPITest(_CRUD):
 
 
 class WordPressContentDirectoryAPITest(_CRUD):
-    model = WordPressContentDirectory
+    model: type[Model] = WordPressContentDirectory
     brief_fields: ClassVar[Any] = ["content_dir", "display", "id", "site", "url"]
     bulk_update_data: ClassVar[Any] = {"relocation_state": "relocated"}
 

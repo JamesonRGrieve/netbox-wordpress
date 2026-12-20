@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from dcim.models import Device
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
@@ -28,9 +30,11 @@ from .models import (
 
 
 class WordPressSiteForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=all_of(Device), required=False)
-    virtual_machine = DynamicModelChoiceField(queryset=all_of(VirtualMachine), required=False)
-    object_cache_instance = DynamicModelChoiceField(queryset=all_of(ServiceInstance), required=False)
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(Device), required=False)
+    virtual_machine: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(VirtualMachine), required=False)
+    object_cache_instance: DynamicModelChoiceField = DynamicModelChoiceField(
+        queryset=all_of(ServiceInstance), required=False
+    )
 
     fieldsets = (
         FieldSet(
@@ -50,8 +54,8 @@ class WordPressSiteForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = WordPressSite
-        fields = (
+        model: type[WordPressSite] = WordPressSite
+        fields: tuple[str, ...] = (
             "name",
             "device",
             "virtual_machine",
@@ -78,27 +82,27 @@ class WordPressSiteForm(NetBoxModelForm):
 
 
 class WordPressOptionForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (FieldSet("site", "name", "key_path", "value", "value_format", name="Option"),)
 
     class Meta:
-        model = WordPressOption
-        fields = ("site", "name", "key_path", "value", "value_format", "tags")
+        model: type[WordPressOption] = WordPressOption
+        fields: tuple[str, ...] = ("site", "name", "key_path", "value", "value_format", "tags")
 
 
 class WordPressConstantForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (FieldSet("site", "name", "value", "value_type", name="Constant"),)
 
     class Meta:
-        model = WordPressConstant
-        fields = ("site", "name", "value", "value_type", "tags")
+        model: type[WordPressConstant] = WordPressConstant
+        fields: tuple[str, ...] = ("site", "name", "value", "value_type", "tags")
 
 
 class WordPressPluginForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (
         FieldSet("site", "slug", "version", "state", name="Plugin"),
@@ -106,12 +110,22 @@ class WordPressPluginForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = WordPressPlugin
-        fields = ("site", "slug", "version", "state", "source", "source_url", "repository", "commit", "tags")
+        model: type[WordPressPlugin] = WordPressPlugin
+        fields: tuple[str, ...] = (
+            "site",
+            "slug",
+            "version",
+            "state",
+            "source",
+            "source_url",
+            "repository",
+            "commit",
+            "tags",
+        )
 
 
 class WordPressMuPluginForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (
         FieldSet(
@@ -120,22 +134,31 @@ class WordPressMuPluginForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = WordPressMuPlugin
-        fields = ("site", "name", "repository", "commit", "source_path", "sha256", "description", "tags")
+        model: type[WordPressMuPlugin] = WordPressMuPlugin
+        fields: tuple[str, ...] = (
+            "site",
+            "name",
+            "repository",
+            "commit",
+            "source_path",
+            "sha256",
+            "description",
+            "tags",
+        )
 
 
 class WordPressThemeForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (FieldSet("site", "slug", "version", "state", "source", "source_url", name="Theme"),)
 
     class Meta:
-        model = WordPressTheme
-        fields = ("site", "slug", "version", "state", "source", "source_url", "tags")
+        model: type[WordPressTheme] = WordPressTheme
+        fields: tuple[str, ...] = ("site", "slug", "version", "state", "source", "source_url", "tags")
 
 
 class WordPressContentDirectoryForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=all_of(WordPressSite))
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
     fieldsets = (
         FieldSet("site", "content_dir", "uploads_dir", "content_url", name="Content directory"),
@@ -143,8 +166,8 @@ class WordPressContentDirectoryForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = WordPressContentDirectory
-        fields = (
+        model: type[WordPressContentDirectory] = WordPressContentDirectory
+        fields: tuple[str, ...] = (
             "site",
             "content_dir",
             "uploads_dir",
@@ -157,56 +180,72 @@ class WordPressContentDirectoryForm(NetBoxModelForm):
 
 class WordPressSiteFilterForm(NetBoxModelFilterSetForm):
     model = WordPressSite
-    device_id = DynamicModelMultipleChoiceField(queryset=all_of(Device), required=False, label="Device")
-    virtual_machine_id = DynamicModelMultipleChoiceField(
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(Device), required=False, label="Device"
+    )
+    virtual_machine_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=all_of(VirtualMachine), required=False, label="Virtual Machine"
     )
-    fpm_profile = forms.MultipleChoiceField(choices=FPMProfileChoices, required=False)
-    is_multisite = forms.NullBooleanField(required=False)
-    prod_hardening = forms.NullBooleanField(required=False)
-    safe_opt = forms.NullBooleanField(required=False)
-    enable_hsts = forms.NullBooleanField(required=False)
-    tag = TagFilterField(WordPressSite)
+    fpm_profile: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=FPMProfileChoices, required=False)
+    is_multisite: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    prod_hardening: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    safe_opt: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    enable_hsts: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(WordPressSite)
 
 
 class WordPressConstantFilterForm(NetBoxModelFilterSetForm):
     model = WordPressConstant
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    value_type = forms.MultipleChoiceField(choices=WPConstantTypeChoices, required=False)
-    tag = TagFilterField(WordPressConstant)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    value_type: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=WPConstantTypeChoices, required=False)
+    tag: TagFilterField = TagFilterField(WordPressConstant)
 
 
 class WordPressOptionFilterForm(NetBoxModelFilterSetForm):
     model = WordPressOption
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    value_format = forms.MultipleChoiceField(choices=WPOptionFormatChoices, required=False)
-    tag = TagFilterField(WordPressOption)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    value_format: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=WPOptionFormatChoices, required=False)
+    tag: TagFilterField = TagFilterField(WordPressOption)
 
 
 class WordPressPluginFilterForm(NetBoxModelFilterSetForm):
     model = WordPressPlugin
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    source = forms.MultipleChoiceField(choices=PluginSourceChoices, required=False)
-    state = forms.MultipleChoiceField(choices=PluginStateChoices, required=False)
-    tag = TagFilterField(WordPressPlugin)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    source: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=PluginSourceChoices, required=False)
+    state: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=PluginStateChoices, required=False)
+    tag: TagFilterField = TagFilterField(WordPressPlugin)
 
 
 class WordPressMuPluginFilterForm(NetBoxModelFilterSetForm):
     model = WordPressMuPlugin
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    tag = TagFilterField(WordPressMuPlugin)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    tag: TagFilterField = TagFilterField(WordPressMuPlugin)
 
 
 class WordPressThemeFilterForm(NetBoxModelFilterSetForm):
     model = WordPressTheme
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    source = forms.MultipleChoiceField(choices=PluginSourceChoices, required=False)
-    state = forms.MultipleChoiceField(choices=PluginStateChoices, required=False)
-    tag = TagFilterField(WordPressTheme)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    source: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=PluginSourceChoices, required=False)
+    state: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=PluginStateChoices, required=False)
+    tag: TagFilterField = TagFilterField(WordPressTheme)
 
 
 class WordPressContentDirectoryFilterForm(NetBoxModelFilterSetForm):
     model = WordPressContentDirectory
-    site_id = DynamicModelMultipleChoiceField(queryset=all_of(WordPressSite), required=False, label="Site")
-    relocation_state = forms.MultipleChoiceField(choices=RelocationStateChoices, required=False)
-    tag = TagFilterField(WordPressContentDirectory)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=all_of(WordPressSite), required=False, label="Site"
+    )
+    relocation_state: forms.MultipleChoiceField = forms.MultipleChoiceField(
+        choices=RelocationStateChoices, required=False
+    )
+    tag: TagFilterField = TagFilterField(WordPressContentDirectory)

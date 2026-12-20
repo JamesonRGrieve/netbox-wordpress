@@ -13,6 +13,7 @@ from netbox_services.orm import manager
 from utilities.testing import create_test_device, create_test_virtualmachine
 
 from netbox_wordpress.choices import (
+    FPMProfileChoices,
     PluginSourceChoices,
     PluginStateChoices,
     RelocationStateChoices,
@@ -54,6 +55,12 @@ class WordPressSiteModelTest(TestCase):
         self.assertIsNone(s.object_cache_instance)
         self.assertEqual(str(s), "blog")
         self.assertIn("/plugins/wordpress/sites/", s.get_absolute_url())
+
+    def test_fpm_profile_color(self) -> None:
+        s = manager(WordPressSite).create(name="tiered", device=self.device, fpm_profile=FPMProfileChoices.HIGH)
+        self.assertEqual(s.get_fpm_profile_color(), "orange")
+        s.fpm_profile = FPMProfileChoices.LOW
+        self.assertEqual(s.get_fpm_profile_color(), "green")
 
     def test_security_and_tuning_fields_persist(self) -> None:
         s = manager(WordPressSite).create(
@@ -111,6 +118,9 @@ class WordPressConstantModelTest(TestCase):
         self.assertEqual(c.value_type, WPConstantTypeChoices.STRING)
         self.assertEqual(str(c), f"{self.site}: WP_DEBUG")
         self.assertIn("/plugins/wordpress/constants/", c.get_absolute_url())
+        self.assertEqual(c.get_value_type_color(), "blue")
+        c.value_type = WPConstantTypeChoices.INT
+        self.assertEqual(c.get_value_type_color(), "purple")
 
     def test_unique_per_site_name(self) -> None:
         manager(WordPressConstant).create(

@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from netbox.api.viewsets import NetBoxModelViewSet
+from rest_framework.serializers import BaseSerializer
 
 from .. import filtersets
 from ..models import (
@@ -32,41 +35,41 @@ class WordPressSiteViewSet(NetBoxModelViewSet):
         "db_user",
         "tags",
     )
-    serializer_class = WordPressSiteSerializer
-    filterset_class = filtersets.WordPressSiteFilterSet
+    serializer_class: type[BaseSerializer] = WordPressSiteSerializer
+    filterset_class: type[filtersets.WordPressSiteFilterSet] = filtersets.WordPressSiteFilterSet
 
 
 class WordPressConstantViewSet(NetBoxModelViewSet):
     queryset = WordPressConstant.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressConstantSerializer
-    filterset_class = filtersets.WordPressConstantFilterSet
+    serializer_class: type[BaseSerializer] = WordPressConstantSerializer
+    filterset_class: type[filtersets.WordPressConstantFilterSet] = filtersets.WordPressConstantFilterSet
 
 
 class WordPressOptionViewSet(NetBoxModelViewSet):
     queryset = WordPressOption.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressOptionSerializer
-    filterset_class = filtersets.WordPressOptionFilterSet
+    serializer_class: type[BaseSerializer] = WordPressOptionSerializer
+    filterset_class: type[filtersets.WordPressOptionFilterSet] = filtersets.WordPressOptionFilterSet
 
 
 class WordPressPluginViewSet(NetBoxModelViewSet):
     queryset = WordPressPlugin.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressPluginSerializer
-    filterset_class = filtersets.WordPressPluginFilterSet
+    serializer_class: type[BaseSerializer] = WordPressPluginSerializer
+    filterset_class: type[filtersets.WordPressPluginFilterSet] = filtersets.WordPressPluginFilterSet
 
 
 class WordPressMuPluginViewSet(NetBoxModelViewSet):
     queryset = WordPressMuPlugin.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressMuPluginSerializer
-    filterset_class = filtersets.WordPressMuPluginFilterSet
+    serializer_class: type[BaseSerializer] = WordPressMuPluginSerializer
+    filterset_class: type[filtersets.WordPressMuPluginFilterSet] = filtersets.WordPressMuPluginFilterSet
 
 
 class WordPressThemeViewSet(NetBoxModelViewSet):
     queryset = WordPressTheme.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressThemeSerializer
-    filterset_class = filtersets.WordPressThemeFilterSet
+    serializer_class: type[BaseSerializer] = WordPressThemeSerializer
+    filterset_class: type[filtersets.WordPressThemeFilterSet] = filtersets.WordPressThemeFilterSet
 
 
 class WordPressContentDirectoryViewSet(NetBoxModelViewSet):
     queryset = WordPressContentDirectory.objects.prefetch_related("site", "tags")
-    serializer_class = WordPressContentDirectorySerializer
-    filterset_class = filtersets.WordPressContentDirectoryFilterSet
+    serializer_class: type[BaseSerializer] = WordPressContentDirectorySerializer
+    filterset_class: type[filtersets.WordPressContentDirectoryFilterSet] = filtersets.WordPressContentDirectoryFilterSet

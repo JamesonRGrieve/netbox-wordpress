@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import Any
+
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 
@@ -14,11 +18,11 @@ from ..models import (
 
 
 class WordPressSiteSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpresssite-detail")
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpresssite-detail")
 
     class Meta:
-        model = WordPressSite
-        fields = (
+        model: type[WordPressSite] = WordPressSite
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -48,16 +52,18 @@ class WordPressSiteSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "site_url")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "site_url")
 
 
 class WordPressConstantSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressconstant-detail")
-    site = WordPressSiteSerializer(nested=True)
+    url: Any = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_wordpress-api:wordpressconstant-detail"
+    )
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressConstant
-        fields = (
+        model: type[WordPressConstant] = WordPressConstant
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -70,16 +76,16 @@ class WordPressConstantSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "value")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "value")
 
 
 class WordPressOptionSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressoption-detail")
-    site = WordPressSiteSerializer(nested=True)
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressoption-detail")
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressOption
-        fields = (
+        model: type[WordPressOption] = WordPressOption
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -93,16 +99,16 @@ class WordPressOptionSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "key_path", "value")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "key_path", "value")
 
 
 class WordPressPluginSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressplugin-detail")
-    site = WordPressSiteSerializer(nested=True)
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressplugin-detail")
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressPlugin
-        fields = (
+        model: type[WordPressPlugin] = WordPressPlugin
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -119,16 +125,18 @@ class WordPressPluginSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "slug", "version")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "slug", "version")
 
 
 class WordPressMuPluginSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpressmuplugin-detail")
-    site = WordPressSiteSerializer(nested=True)
+    url: Any = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_wordpress-api:wordpressmuplugin-detail"
+    )
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressMuPlugin
-        fields = (
+        model: type[WordPressMuPlugin] = WordPressMuPlugin
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -144,16 +152,16 @@ class WordPressMuPluginSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "name", "commit", "sha256")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "name", "commit", "sha256")
 
 
 class WordPressThemeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpresstheme-detail")
-    site = WordPressSiteSerializer(nested=True)
+    url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_wordpress-api:wordpresstheme-detail")
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressTheme
-        fields = (
+        model: type[WordPressTheme] = WordPressTheme
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -168,18 +176,18 @@ class WordPressThemeSerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "slug", "version")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "slug", "version")
 
 
 class WordPressContentDirectorySerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: Any = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_wordpress-api:wordpresscontentdirectory-detail"
     )
-    site = WordPressSiteSerializer(nested=True)
+    site: WordPressSiteSerializer = WordPressSiteSerializer(nested=True)
 
     class Meta:
-        model = WordPressContentDirectory
-        fields = (
+        model: type[WordPressContentDirectory] = WordPressContentDirectory
+        fields: tuple[str, ...] = (
             "id",
             "url",
             "display",
@@ -194,4 +202,4 @@ class WordPressContentDirectorySerializer(NetBoxModelSerializer):
             "created",
             "last_updated",
         )
-        brief_fields = ("id", "url", "display", "site", "content_dir")
+        brief_fields: tuple[str, ...] = ("id", "url", "display", "site", "content_dir")
