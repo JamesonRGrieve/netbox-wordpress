@@ -2,7 +2,14 @@
 """Choice sets for the WordPress app-config models. Values match the on-target tokens (plugin/theme
 source, wp-config define value type, content-relocation lifecycle, PHP-FPM traffic tier) verbatim."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any, ClassVar
+
 from utilities.choices import ChoiceSet
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
 
 
 class PluginSourceChoices(ChoiceSet):
@@ -14,7 +21,7 @@ class PluginSourceChoices(ChoiceSet):
     FORGEJO = "forgejo"
     # Vendor-licensed or otherwise not on WordPress.org (closed, bundled): adopt only, never fetched.
     PREMIUM = "premium"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (WPORG, "WordPress.org", "blue"),
         (URL, "URL", "cyan"),
         (ZIP, "ZIP upload", "gray"),
@@ -31,7 +38,7 @@ class PluginStateChoices(ChoiceSet):
     ABSENT = "absent"
     PRESENT_INACTIVE = "present_inactive"
     ACTIVE = "active"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (ABSENT, "Absent", "red"),
         (PRESENT_INACTIVE, "Present (inactive)", "gray"),
         (ACTIVE, "Active", "green"),
@@ -45,7 +52,7 @@ class WPConstantTypeChoices(ChoiceSet):
     BOOL = "bool"
     INT = "int"
     RAW = "raw"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (STRING, "String", "blue"),
         (BOOL, "Boolean", "green"),
         (INT, "Integer", "purple"),
@@ -58,7 +65,7 @@ class WPOptionFormatChoices(ChoiceSet):
 
     STRING = "string"
     JSON = "json"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (STRING, "String", "blue"),
         (JSON, "JSON", "purple"),
     )
@@ -70,7 +77,7 @@ class RelocationStateChoices(ChoiceSet):
     IN_PLACE = "in_place"
     RELOCATING = "relocating"
     RELOCATED = "relocated"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (IN_PLACE, "In place", "gray"),
         (RELOCATING, "Relocating", "orange"),
         (RELOCATED, "Relocated", "green"),
@@ -84,7 +91,7 @@ class FPMProfileChoices(ChoiceSet):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (LOW, "Low", "green"),
         (MEDIUM, "Medium", "blue"),
         (HIGH, "High", "orange"),

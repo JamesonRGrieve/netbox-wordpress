@@ -36,7 +36,7 @@ class WordPressSiteForm(NetBoxModelForm):
         queryset=all_of(ServiceInstance), required=False
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet(
             "name",
             "site_url",
@@ -84,7 +84,7 @@ class WordPressSiteForm(NetBoxModelForm):
 class WordPressOptionForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (FieldSet("site", "name", "key_path", "value", "value_format", name="Option"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("site", "name", "key_path", "value", "value_format", name="Option"),)
 
     class Meta:
         model: type[WordPressOption] = WordPressOption
@@ -94,7 +94,7 @@ class WordPressOptionForm(NetBoxModelForm):
 class WordPressConstantForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (FieldSet("site", "name", "value", "value_type", name="Constant"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("site", "name", "value", "value_type", name="Constant"),)
 
     class Meta:
         model: type[WordPressConstant] = WordPressConstant
@@ -104,7 +104,7 @@ class WordPressConstantForm(NetBoxModelForm):
 class WordPressPluginForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("site", "slug", "version", "state", name="Plugin"),
         FieldSet("source", "source_url", "repository", "commit", name="Source"),
     )
@@ -127,7 +127,7 @@ class WordPressPluginForm(NetBoxModelForm):
 class WordPressMuPluginForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet(
             "site", "name", "repository", "commit", "source_path", "sha256", "description", name="Must-Use Plugin"
         ),
@@ -150,7 +150,9 @@ class WordPressMuPluginForm(NetBoxModelForm):
 class WordPressThemeForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (FieldSet("site", "slug", "version", "state", "source", "source_url", name="Theme"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("site", "slug", "version", "state", "source", "source_url", name="Theme"),
+    )
 
     class Meta:
         model: type[WordPressTheme] = WordPressTheme
@@ -160,7 +162,7 @@ class WordPressThemeForm(NetBoxModelForm):
 class WordPressContentDirectoryForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=all_of(WordPressSite))
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("site", "content_dir", "uploads_dir", "content_url", name="Content directory"),
         FieldSet("target_content_dir", "relocation_state", name="Relocation"),
     )

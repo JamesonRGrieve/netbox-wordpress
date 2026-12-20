@@ -208,7 +208,7 @@ class WordPressConstant(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site", "name"]
         verbose_name = "WordPress Constant"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["site", "name"],
                 name="netbox_wordpress_wordpressconstant_unique_site_name",
@@ -254,7 +254,7 @@ class WordPressOption(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site", "name", "key_path"]
         verbose_name = "WordPress Option"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["site", "name", "key_path"],
                 name="netbox_wordpress_wordpressoption_unique_site_name_key",
@@ -318,7 +318,7 @@ class WordPressPlugin(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site", "slug"]
         verbose_name = "WordPress Plugin"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["site", "slug"],
                 name="netbox_wordpress_wordpressplugin_unique_site_slug",
@@ -389,7 +389,7 @@ class WordPressMuPlugin(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site", "name"]
         verbose_name = "WordPress Must-Use Plugin"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["site", "name"],
                 name="netbox_wordpress_wordpressmuplugin_unique_site_name",
@@ -429,7 +429,7 @@ class WordPressTheme(NetBoxModel):
     class Meta:
         ordering: ClassVar[list[str]] = ["site", "slug"]
         verbose_name = "WordPress Theme"
-        constraints = (
+        constraints: tuple[models.UniqueConstraint, ...] = (
             models.UniqueConstraint(
                 fields=["site", "slug"],
                 name="netbox_wordpress_wordpresstheme_unique_site_slug",

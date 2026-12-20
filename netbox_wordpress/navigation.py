@@ -10,7 +10,7 @@ def _item(model: str, label: str) -> PluginMenuItem:
     )
 
 
-menu = PluginMenu(
+menu: PluginMenu = PluginMenu(
     label="WordPress",
     groups=(
         ("Sites", (_item("wordpresssite", "Sites"),)),

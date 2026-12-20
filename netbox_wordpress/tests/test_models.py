@@ -38,6 +38,8 @@ def _related(obj: Any, name: str) -> Any:
 
 
 class WordPressSiteModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -109,6 +111,8 @@ class WordPressSiteModelTest(TestCase):
 
 
 class WordPressConstantModelTest(TestCase):
+    site: WordPressSite
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.site = create_wp_site("csite")
@@ -137,6 +141,8 @@ class WordPressConstantModelTest(TestCase):
 
 
 class WordPressOptionModelTest(TestCase):
+    site: WordPressSite
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.site = create_wp_site("osite")
@@ -192,6 +198,8 @@ class WordPressOptionModelTest(TestCase):
 
 
 class WordPressPluginThemeModelTest(TestCase):
+    site: WordPressSite
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.site = create_wp_site("psite")
@@ -341,6 +349,8 @@ class WordPressPluginThemeModelTest(TestCase):
 
 
 class WordPressContentDirectoryModelTest(TestCase):
+    site: WordPressSite
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.site = create_wp_site("cdsite")
@@ -373,6 +383,8 @@ COMMIT = "6cfae4c" + "0" * 33
 
 
 class WordPressMuPluginModelTest(TestCase):
+    site: WordPressSite
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.site = create_wp_site("thebracoach.ca")

@@ -5,7 +5,7 @@ from . import views
 
 app_name = "netbox_wordpress"
 
-router = NetBoxRouter()
+router: NetBoxRouter = NetBoxRouter()
 router.register("sites", views.WordPressSiteViewSet)
 router.register("constants", views.WordPressConstantViewSet)
 router.register("options", views.WordPressOptionViewSet)

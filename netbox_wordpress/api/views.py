@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from netbox.api.viewsets import NetBoxModelViewSet
 from rest_framework.serializers import BaseSerializer
 
@@ -24,9 +26,12 @@ from .serializers import (
     WordPressThemeSerializer,
 )
 
+if TYPE_CHECKING:
+    from django.db.models import QuerySet
+
 
 class WordPressSiteViewSet(NetBoxModelViewSet):
-    queryset = WordPressSite.objects.prefetch_related(
+    queryset: QuerySet[WordPressSite] = WordPressSite.objects.prefetch_related(
         "device",
         "virtual_machine",
         "service_instance",
@@ -40,36 +45,36 @@ class WordPressSiteViewSet(NetBoxModelViewSet):
 
 
 class WordPressConstantViewSet(NetBoxModelViewSet):
-    queryset = WordPressConstant.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressConstant] = WordPressConstant.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressConstantSerializer
     filterset_class: type[filtersets.WordPressConstantFilterSet] = filtersets.WordPressConstantFilterSet
 
 
 class WordPressOptionViewSet(NetBoxModelViewSet):
-    queryset = WordPressOption.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressOption] = WordPressOption.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressOptionSerializer
     filterset_class: type[filtersets.WordPressOptionFilterSet] = filtersets.WordPressOptionFilterSet
 
 
 class WordPressPluginViewSet(NetBoxModelViewSet):
-    queryset = WordPressPlugin.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressPlugin] = WordPressPlugin.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressPluginSerializer
     filterset_class: type[filtersets.WordPressPluginFilterSet] = filtersets.WordPressPluginFilterSet
 
 
 class WordPressMuPluginViewSet(NetBoxModelViewSet):
-    queryset = WordPressMuPlugin.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressMuPlugin] = WordPressMuPlugin.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressMuPluginSerializer
     filterset_class: type[filtersets.WordPressMuPluginFilterSet] = filtersets.WordPressMuPluginFilterSet
 
 
 class WordPressThemeViewSet(NetBoxModelViewSet):
-    queryset = WordPressTheme.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressTheme] = WordPressTheme.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressThemeSerializer
     filterset_class: type[filtersets.WordPressThemeFilterSet] = filtersets.WordPressThemeFilterSet
 
 
 class WordPressContentDirectoryViewSet(NetBoxModelViewSet):
-    queryset = WordPressContentDirectory.objects.prefetch_related("site", "tags")
+    queryset: QuerySet[WordPressContentDirectory] = WordPressContentDirectory.objects.prefetch_related("site", "tags")
     serializer_class: type[BaseSerializer] | None = WordPressContentDirectorySerializer
     filterset_class: type[filtersets.WordPressContentDirectoryFilterSet] = filtersets.WordPressContentDirectoryFilterSet

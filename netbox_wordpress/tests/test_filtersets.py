@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks)."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.test import TestCase
 from utilities.testing import create_test_device
 
@@ -32,9 +36,16 @@ from netbox_wordpress.models import (
 )
 from netbox_wordpress.tests.utils import create_wp_site
 
+if TYPE_CHECKING:
+    from dcim.models import Device
+    from utilities.querysets import RestrictedQuerySet
+
 
 class WordPressSiteFilterSetTest(TestCase):
-    queryset = WordPressSite.objects.all()
+    d1: Device
+    d2: Device
+
+    queryset: RestrictedQuerySet[WordPressSite, WordPressSite] = WordPressSite.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -76,7 +87,10 @@ class WordPressSiteFilterSetTest(TestCase):
 
 
 class WordPressConstantFilterSetTest(TestCase):
-    queryset = WordPressConstant.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressConstant, WordPressConstant] = WordPressConstant.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -105,7 +119,10 @@ class WordPressConstantFilterSetTest(TestCase):
 
 
 class WordPressOptionFilterSetTest(TestCase):
-    queryset = WordPressOption.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressOption, WordPressOption] = WordPressOption.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -153,7 +170,10 @@ class WordPressOptionFilterSetTest(TestCase):
 
 
 class WordPressPluginFilterSetTest(TestCase):
-    queryset = WordPressPlugin.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressPlugin, WordPressPlugin] = WordPressPlugin.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -205,7 +225,10 @@ class WordPressPluginFilterSetTest(TestCase):
 
 
 class WordPressMuPluginFilterSetTest(TestCase):
-    queryset = WordPressMuPlugin.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressMuPlugin, WordPressMuPlugin] = WordPressMuPlugin.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -262,7 +285,10 @@ class WordPressMuPluginFilterSetTest(TestCase):
 
 
 class WordPressThemeFilterSetTest(TestCase):
-    queryset = WordPressTheme.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressTheme, WordPressTheme] = WordPressTheme.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -287,7 +313,12 @@ class WordPressThemeFilterSetTest(TestCase):
 
 
 class WordPressContentDirectoryFilterSetTest(TestCase):
-    queryset = WordPressContentDirectory.objects.all()
+    s1: WordPressSite
+    s2: WordPressSite
+
+    queryset: RestrictedQuerySet[WordPressContentDirectory, WordPressContentDirectory] = (
+        WordPressContentDirectory.objects.all()
+    )
 
     @classmethod
     def setUpTestData(cls) -> None:
