@@ -79,7 +79,7 @@
       <h2 class="card-header">Plugins</h2>
       <table class="table table-hover attr-table text-break">
         {% for p in object.plugins.all %}
-        <tr><td>{{ p.slug|linkify }}</td><td>{{ p.version|placeholder }}</td><td><span class="badge text-bg-{{ p.get_state_color }}">{{ p.get_state_display }}</span></td></tr>
+        <tr><td>{{ p.slug|linkify }}</td><td>{{ p.version|placeholder }}</td><td><span class="badge text-wrap text-bg-{{ p.get_state_color }}">{{ p.get_state_display }}</span></td></tr>
         {% empty %}
         <tr><td colspan="3" class="text-muted">No plugins</td></tr>
         {% endfor %}
@@ -99,7 +99,7 @@
       <h2 class="card-header">Themes</h2>
       <table class="table table-hover attr-table text-break">
         {% for t in object.themes.all %}
-        <tr><td>{{ t.slug|linkify }}</td><td>{{ t.version|placeholder }}</td><td><span class="badge text-bg-{{ t.get_state_color }}">{{ t.get_state_display }}</span></td></tr>
+        <tr><td>{{ t.slug|linkify }}</td><td>{{ t.version|placeholder }}</td><td><span class="badge text-wrap text-bg-{{ t.get_state_color }}">{{ t.get_state_display }}</span></td></tr>
         {% empty %}
         <tr><td colspan="3" class="text-muted">No themes</td></tr>
         {% endfor %}
