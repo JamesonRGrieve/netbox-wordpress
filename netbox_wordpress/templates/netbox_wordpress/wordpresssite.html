@@ -1,11 +1,16 @@
 {% extends 'generic/object.html' %}
 {% load helpers %}
+{# Long values (keys, URLs, paths) wrap at any point on a phone; labels keep their words whole. #}
+{% block head %}
+  {{ block.super }}
+  <style>.attr-table td { overflow-wrap: anywhere; }</style>
+{% endblock head %}
 {% block content %}
 <div class="row">
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">Site</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Name</th><td>{{ object.name }}</td></tr>
         <tr><th scope="row">URL</th><td>{{ object.site_url|placeholder }}</td></tr>
         <tr><th scope="row">Core version</th><td>{{ object.wp_version|placeholder }}</td></tr>
@@ -17,7 +22,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Host</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Device</th><td>{{ object.device|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Virtual machine</th><td>{{ object.virtual_machine|linkify|placeholder }}</td></tr>
         <tr><th scope="row">Service instance</th><td>{{ object.service_instance|linkify|placeholder }}</td></tr>
@@ -26,7 +31,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Tuning</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">FPM profile</th><td>{% if object.fpm_profile %}<span class="badge text-bg-{{ object.get_fpm_profile_color }}">{{ object.get_fpm_profile_display }}</span>{% else %}{{ ''|placeholder }}{% endif %}</td></tr>
         <tr><th scope="row">WP memory limit</th><td>{{ object.wp_memory_limit|placeholder }}</td></tr>
         <tr><th scope="row">Prod hardening</th><td>{% checkmark object.prod_hardening %}</td></tr>
@@ -35,7 +40,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Security &amp; secrets</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Login slug</th><td>{{ object.login_slug|placeholder }}</td></tr>
         <tr><th scope="row">Trusted proxies</th><td>{{ object.trusted_proxies|placeholder }}</td></tr>
         <tr><th scope="row">HSTS</th><td>{% checkmark object.enable_hsts %}</td></tr>
@@ -46,14 +51,14 @@
   <div class="col col-md-6">
     <div class="card">
       <h2 class="card-header">Database</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         <tr><th scope="row">Database</th><td>{{ object.database|linkify|placeholder }}</td></tr>
         <tr><th scope="row">DB user</th><td>{{ object.db_user|linkify|placeholder }}</td></tr>
       </table>
     </div>
     <div class="card">
       <h2 class="card-header">Content directory</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% with cd=object.content_directory %}
         {% if cd %}
         <tr><th scope="row">Current dir</th><td>{{ cd.content_dir }}</td></tr>
@@ -67,7 +72,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Options</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% for o in object.options.all %}
         <tr><td><a href="{{ o.get_absolute_url }}">{{ o.name }}{% if o.key_path %}.{{ o.key_path }}{% endif %}</a></td><td><code>{{ o.value|truncatechars:60 }}</code></td></tr>
         {% empty %}
@@ -77,7 +82,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Plugins</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% for p in object.plugins.all %}
         <tr><td>{{ p.slug|linkify }}</td><td>{{ p.version|placeholder }}</td><td><span class="badge text-wrap text-bg-{{ p.get_state_color }}">{{ p.get_state_display }}</span></td></tr>
         {% empty %}
@@ -87,7 +92,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Must-use plugins</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% for m in object.muplugins.all %}
         <tr><td><a href="{{ m.get_absolute_url }}">{{ m.name }}</a></td><td><code>{{ m.sha256|truncatechars:13 }}</code></td></tr>
         {% empty %}
@@ -97,7 +102,7 @@
     </div>
     <div class="card">
       <h2 class="card-header">Themes</h2>
-      <table class="table table-hover attr-table text-break">
+      <table class="table table-hover attr-table">
         {% for t in object.themes.all %}
         <tr><td>{{ t.slug|linkify }}</td><td>{{ t.version|placeholder }}</td><td><span class="badge text-wrap text-bg-{{ t.get_state_color }}">{{ t.get_state_display }}</span></td></tr>
         {% empty %}
