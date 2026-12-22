@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-wordpress
 
-A NetBox 4.6 plugin: the **native source of truth for WordPress application-level config** —
+A NetBox 4.6 and 4.7 plugin: the **native source of truth for WordPress application-level config** —
 the `wp-config.php` constants, the plugin/theme install-state, the content-directory location
 (and relocation intent), and the per-site PHP-FPM / memory tuning.
 
